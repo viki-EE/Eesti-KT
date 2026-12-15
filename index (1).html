@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>Eesti ajalugu – kordamine</title>
+  <style>
+    :root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#667085;--line:#e4e8f0;--accent:#3157c8;--accent2:#e9efff;--good:#16794b;--bad:#b42318;--shadow:0 10px 30px #17255412}
+    [data-theme="dark"]{--bg:#101827;--panel:#182235;--ink:#edf2ff;--muted:#aab5c8;--line:#2b3850;--accent:#91aaff;--accent2:#26375f;--good:#69d6a0;--bad:#ff8c83;--shadow:0 10px 30px #0003}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{background:linear-gradient(120deg,#172554,#3157c8);color:white;padding:44px 20px 34px}
+    .wrap{max-width:1050px;margin:auto;padding:0 20px}header h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 12px}header p{max-width:700px;color:#e3eaff;margin:0}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}button,.tab{border:0;border-radius:12px;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}
+    button{background:var(--accent);color:white}button.secondary,.tab{background:var(--accent2);color:var(--ink)}button:focus-visible,.tab:focus-visible,input:focus-visible{outline:3px solid #f5b942;outline-offset:2px}
+    main{padding:28px 0 60px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+    input{font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--panel);color:var(--ink);min-width:220px;flex:1}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab[aria-selected="true"]{background:var(--accent);color:white}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+    h2{margin:0 0 14px;font-size:1.45rem}h3{margin:0 0 8px;font-size:1.05rem}.muted{color:var(--muted)}
+    .topic{padding:17px 0;border-top:1px solid var(--line)}.topic:first-of-type{border-top:0}.topic p{margin:6px 0}
+    .question{font-weight:750}.answer{margin-top:7px}.hidden{display:none!important}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .flashcard{min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
+    .flashcard .big{font-size:1.2rem;font-weight:750}.pill{display:inline-block;background:var(--accent2);padding:4px 10px;border-radius:99px;font-size:.82rem;color:var(--ink)}
+    .progress{height:9px;background:var(--line);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0}
+    .quiz-option{display:block;width:100%;text-align:left;margin:8px 0;background:var(--accent2);color:var(--ink)}.quiz-option.correct{background:#d9f6e8;color:#145c3b}.quiz-option.wrong{background:#ffe3e0;color:#8f1d15}
+    [data-theme="dark"] .quiz-option.correct{background:#164b38;color:#b8f5d6}[data-theme="dark] .quiz-option.wrong{background:#5b2929;color:#ffd0cb}
+    .feedback{font-weight:700;margin-top:12px}.date-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.date-row input{max-width:300px}
+    footer{color:var(--muted);text-align:center;padding:25px}
+    @media(max-width:600px){header{padding-top:32px}.panel{padding:17px}.toolbar input{min-width:100%}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="pill" style="background:#ffffff24;color:white">AJALOO KORDAMINE</span>
+    <h1>Eesti riigi sünd ja kahe maailmasõja vaheline aeg</h1>
+    <p>Korda olulisemaid sündmusi, õpi küsimuste ja vastustega ning kontrolli teadmisi väikese testiga.</p>
+    <nav aria-label="Lehe kiirlingid">
+      <button onclick="showSection('questions')">Kordamisküsimused</button>
+      <button class="secondary" onclick="showSection('cards')">Mälukaardid</button>
+      <button class="secondary" onclick="showSection('quiz')">Test</button>
+      <button class="secondary" onclick="showSection('dates')">Ajajoon</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Otsi märksõna või küsimust…" aria-label="Otsi teemadest" oninput="filterTopics()">
+    <button class="secondary" onclick="toggleTheme()" id="themeBtn">Tume vaade</button>
+  </div>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+      <div><strong>Sinu kordamine</strong><div class="muted" id="progressText">0 teemat läbi vaadatud</div></div>
+      <span class="pill" id="progressPct">0%</span>
+    </div>
+    <div class="progress" style="margin-top:12px"><span id="progressBar"></span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-questions" aria-selected="true" onclick="showSection('questions')">Küsimused ja vastused</button>
+    <button class="tab" id="tab-cards" aria-selected="false" onclick="showSection('cards')">Mälukaardid</button>
+    <button class="tab" id="tab-quiz" aria-selected="false" onclick="showSection('quiz')">Teadmiste test</button>
+    <button class="tab" id="tab-dates" aria-selected="false" onclick="showSection('dates')">Olulised aastaarvud</button>
+  </div>
+
+  <section id="questions">
+    <div class="panel">
+      <h2>Kordamisküsimused</h2>
+      <p class="muted">Vasta esmalt ise ja ava siis vastus. Märgi teema läbituks, kui oskad seda selgitada.</p>
+      <div id="topicList">
+        <article class="topic" data-key="iseseisvumine 24 veebruar 1918 manifest">
+          <h3>1. Eesti iseseisvumine</h3>
+          <p class="question">Millal ja kuidas kuulutati välja Eesti Vabariik?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">Eesti Vabariik kuulutati välja 24. veebruaril 1918. Iseseisvusmanifest avaldati esimest korda Pärnus ning seejärel Tallinnas. Manifest kuulutas Eesti iseseisvaks ja demokraatlikuks vabariigiks.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="vabadussõda 1918 1920">
+          <h3>2. Vabadussõda</h3>
+          <p class="question">Miks puhkes Vabadussõda ja millal see toimus?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">Vabadussõda toimus aastatel 1918–1920. Eesti võitles oma iseseisvuse kaitseks Nõukogude Venemaa vägede vastu ning sõja käigus tuli tõrjuda ka Landeswehri vägesid.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="tartu rahu 2 veebruar 1920">
+          <h3>3. Tartu rahu</h3>
+          <p class="question">Mis tähtsus oli Tartu rahul?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">Tartu rahu sõlmiti 2. veebruaril 1920 Eesti ja Nõukogude Venemaa vahel. Venemaa tunnustas selles Eesti iseseisvust ning sõjategevus lõppes.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="põhiseadus riigikogu president demokraatia">
+          <h3>4. Demokraatlik Eesti 1920. aastatel</h3>
+          <p class="question">Millised olid Eesti riigikorralduse olulised tunnused?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">Eesti oli parlamentaarne demokraatlik vabariik. Oluline roll oli Riigikogul, valitsusel ja põhiseadusel. Kodanikel oli õigus valida esindajaid ning tegutses mitu erakonda.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="1934 riigipööre vaikiv ajastu päts laidoner">
+          <h3>5. 1934. aasta riigipööre ja vaikiv ajastu</h3>
+          <p class="question">Mis muutus Eestis 1934. aastal?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">12. märtsil 1934 korraldasid Konstantin Päts ja Johan Laidoner riigipöörde. Poliitiliste vastaste tegevust piirati, erakondade tegevus peatati ning demokraatlik elu kitsenes. Seda perioodi nimetatakse vaikivaks ajastuks.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="molotovi ribbentropi pakt 1939 salaprotokoll">
+          <h3>6. Molotovi-Ribbentropi pakt</h3>
+          <p class="question">Mis oli 1939. aasta Molotovi-Ribbentropi pakti mõju Eestile?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">23. augustil 1939 sõlmisid Saksamaa ja Nõukogude Liit mittekallaletungilepingu, mille salaprotokollidega jagati Ida-Euroopa mõjusfäärideks. Eesti jäi Nõukogude Liidu mõjusfääri.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="1940 okupatsioon juuni annekteerimine">
+          <h3>7. Eesti okupeerimine 1940. aastal</h3>
+          <p class="question">Kuidas kaotas Eesti 1940. aastal iseseisvuse?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">1940. aasta juunis esitas Nõukogude Liit Eestile ultimaatumi ja tõi riiki lisavägesid. Eesti okupeeriti ning sellele järgnes Eesti liitmine Nõukogude Liiduga. Iseseisev riigivõim likvideeriti.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cards" class="hidden">
+    <div class="panel">
+      <h2>Mälukaardid</h2><p class="muted">Mõtle vastus välja ja vajuta seejärel nuppu.</p>
+      <div class="grid" id="cardGrid">
+        <div class="panel flashcard"><span class="pill">Sündmus</span><div class="big">Millal kuulutati välja Eesti Vabariik?</div><button onclick="flipCard(this,'24. veebruaril 1918.')">Näita vastust</button></div>
+        <div class="panel flashcard"><span class="pill">Leping</span><div class="big">Millal sõlmiti Tartu rahu?</div><button onclick="flipCard(this,'2. veebruaril 1920.')">Näita vastust</button></div>
+        <div class="panel flashcard"><span class="pill">Mõiste</span><div class="big">Mida tähendab „vaikiv ajastu“?</div><button onclick="flipCard(this,'Periood pärast 1934. aasta riigipööret, mil demokraatlikku poliitilist tegevust piirati.')">Näita vastust</button></div>
+        <div class="panel flashcard"><span class="pill">Sündmus</span><div class="big">Millal sõlmiti Molotovi-Ribbentropi pakt?</div><button onclick="flipCard(this,'23. augustil 1939.')">Näita vastust</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="panel">
+      <h2>Teadmiste test</h2><p class="muted">Vali igale küsimusele üks vastus.</p>
+      <div id="quizArea"></div><button onclick="nextQuestion()" id="nextBtn">Järgmine küsimus</button>
+      <p id="quizScore" class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="dates" class="hidden">
+    <div class="panel">
+      <h2>Olulised aastaarvud</h2>
+      <div class="topic"><strong>24. veebruar 1918</strong><p class="muted">Eesti Vabariigi väljakuulutamine.</p></div>
+      <div class="topic"><strong>1918–1920</strong><p class="muted">Vabadussõda.</p></div>
+      <div class="topic"><strong>2. veebruar 1920</strong><p class="muted">Tartu rahu sõlmimine.</p></div>
+      <div class="topic"><strong>12. märts 1934</strong><p class="muted">Riigipööre ja vaikiva ajastu algus.</p></div>
+      <div class="topic"><strong>23. august 1939</strong><p class="muted">Molotovi-Ribbentropi pakti sõlmimine.</p></div>
+      <div class="topic"><strong>Juuni 1940</strong><p class="muted">Nõukogude okupatsioon Eestis.</p></div>
+    </div>
+  </section>
+  <footer>Õppematerjal kordamiseks. Kontrolli kuupäevi ja sõnastust ka oma õpetaja materjalidest.</footer>
+</main>
+<script>
+  function showSection(name){
+    ['questions','cards','quiz','dates'].forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==name));
+    ['questions','cards','quiz','dates'].forEach(s=>document.getElementById('tab-'+s).setAttribute('aria-selected',s===name?'true':'false'));
+  }
+  function toggleAnswer(btn){const p=btn.nextElementSibling;p.classList.toggle('hidden');btn.textContent=p.classList.contains('hidden')?'Näita vastust':'Peida vastus'}
+  function filterTopics(){const q=document.getElementById('search').value.toLocaleLowerCase('et');document.querySelectorAll('.topic[data-key]').forEach(t=>t.classList.toggle('hidden',!((t.dataset.key+' '+t.innerText).toLocaleLowerCase('et').includes(q))))}
+  function updateProgress(){const boxes=[...document.querySelectorAll('.done')],n=boxes.filter(x=>x.checked).length,p=Math.round(n/boxes.length*100);document.getElementById('progressText').textContent=n+' / '+boxes.length+' teemat läbi vaadatud';document.getElementById('progressPct').textContent=p+'%';document.getElementById('progressBar').style.width=p+'%'}
+  function toggleTheme(){const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';document.getElementById('themeBtn').textContent=dark?'Hele vaade':'Tume vaade'}
+  function flipCard(btn,answer){const el=btn.previousElementSibling;if(btn.dataset.open==='1'){el.textContent=btn.dataset.question;btn.textContent='Näita vastust';btn.dataset.open='0'}else{btn.dataset.question=el.textContent;el.textContent=answer;btn.textContent='Näita küsimust';btn.dataset.open='1'}}
+  const questions=[
+    {q:'Millal kuulutati välja Eesti Vabariik?',a:['24. veebruaril 1918','2. veebruaril 1920','23. augustil 1939'],c:0},
+    {q:'Millal sõlmiti Tartu rahu?',a:['1918','1920','1934'],c:1},
+    {q:'Milline riik tunnustas Tartu rahuga Eesti iseseisvust?',a:['Saksamaa','Rootsi','Nõukogude Venemaa'],c:2},
+    {q:'Millal toimus Eestis riigipööre?',a:['1934','1939','1940'],c:0},
+    {q:'Millisesse mõjusfääri jäi Eesti 1939. aasta pakti järgi?',a:['Saksamaa','Nõukogude Liidu','Suurbritannia'],c:1},
+    {q:'Millal okupeeris Nõukogude Liit Eesti?',a:['1918','1920','1940'],c:2}
+  ];let qi=0,score=0,answered=false;
+  function renderQuestion(){const q=questions[qi];answered=false;document.getElementById('quizScore').textContent='';document.getElementById('quizArea').innerHTML='<h3>'+(qi+1)+'. '+q.q+'</h3>'+q.a.map((a,i)=>'<button class="quiz-option" onclick="chooseAnswer('+i+')" id="opt'+i+'">'+a+'</button>').join('');document.getElementById('nextBtn').textContent=qi===questions.length-1?'Alusta uuesti':'Järgmine küsimus'}
+  function chooseAnswer(i){if(answered)return;answered=true;const q=questions[qi];document.querySelectorAll('.quiz-option').forEach((b,j)=>{if(j===q.c)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});if(i===q.c)score++;document.getElementById('quizScore').textContent=i===q.c?'Õige vastus!':'Õige vastus: '+q.a[q.c]}
+  function nextQuestion(){if(qi===questions.length-1){qi=0;score=0;renderQuestion();return}if(!answered){document.getElementById('quizScore').textContent='Vali enne vastus.';return}qi++;renderQuestion();if(qi===questions.length-1)document.getElementById('nextBtn').textContent='Vaata tulemust'}
+  renderQuestion();
+</script>
+</body>
+</html>
