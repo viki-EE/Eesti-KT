@@ -1,425 +1,183 @@
 <!doctype html>
 <html lang="et">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#8f2823">
-<meta name="description" content="Eesti ajaloo kontrolltöö kordamine: iseseisvumine, Vabadussõda, kahe maailmasõja vaheline aeg, kultuur ja olulised isikud.">
-<title>Eesti ajalugu · KT kordamine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
- --bg:#f6f3ed;--card:#fffdfa;--card2:#f0e9dd;--ink:#211916;--mut:#75675c;--line:#e4dacb;
- --red:#982b25;--red2:#7d211c;--blk:#211815;--gold:#c89a42;--gold2:#e8bc65;
- --ok:#28784e;--okbg:#e6f2e9;--bad:#b3261e;--badbg:#fbe9e6;--warn:#946000;--warnbg:#fbf0d9;
- --mark:rgba(232,188,101,.36);--shadow:0 1px 2px rgba(40,20,10,.05),0 7px 20px -9px rgba(40,20,10,.2)
-}
-:root[data-theme="dark"]{
- --bg:#15110f;--card:#211b18;--card2:#2c231e;--ink:#f3ece3;--mut:#b8aa9b;--line:#40352d;
- --red:#d45a4e;--red2:#a33c34;--blk:#0d0908;--gold:#e4b958;--gold2:#efc86e;
- --ok:#61c184;--okbg:#183324;--bad:#f0786e;--badbg:#3b1d1a;--warn:#e5b455;--warnbg:#382a12;
- --mark:rgba(239,200,110,.25);--shadow:none
-}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-padding-bottom:100px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,-apple-system,sans-serif;overflow-x:hidden;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
-button:disabled{opacity:.45;cursor:not-allowed}
-a{color:var(--red);text-underline-offset:3px} :root[data-theme="dark"] a{color:var(--gold2)}
-.wrap{max-width:740px;margin:0 auto;padding:0 16px}
-.top{background:linear-gradient(145deg,#a3332c,#81221c);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 18px;border-bottom:3px solid var(--gold2)}
-.top-inner{max-width:740px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.crest{width:44px;height:44px;flex:none;border:1px solid rgba(255,255,255,.25);border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.09);color:#f3cd79}
-.crest svg{width:29px;height:29px}
-.brand h1{font:700 clamp(19px,4.2vw,24px)/1.1 Cinzel,Georgia,serif;margin:0;letter-spacing:.015em}
-.brand p{margin:4px 0 0;color:#f5dfd0;font-size:14px}
-.top-tools{margin-left:auto;display:flex;gap:7px}
-.icon-btn{width:44px;height:44px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:white;border-radius:13px;display:grid;place-items:center}
-.icon-btn svg{width:21px;height:21px}
-main{max-width:740px;margin:0 auto;padding:18px 16px 32px}
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--blk);display:flex;justify-content:center;gap:2px;padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.08)}
-.bottom-nav button{flex:1;max-width:148px;min-height:56px;border:0;border-radius:12px;background:none;color:#b9a99a;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;font-size:12.5px;font-weight:600;padding:5px 2px}
-.bottom-nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.bottom-nav button.active{color:#f1c96e;background:rgba(241,201,110,.12)}
-.page-title{font:700 clamp(25px,6vw,32px)/1.13 Cinzel,Georgia,serif;margin:2px 0 7px;letter-spacing:-.02em}
-.lead{color:var(--mut);margin:0 0 16px;font-size:17px}
-.muted{color:var(--mut)}.small{font-size:14px}.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--gold2)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);margin:0 0 13px}
-.panel.dark{background:var(--blk);border-color:var(--blk);color:#f4eadc}
-.panel.dark h2{color:#f2c96c}
-.panel h2{font:700 19px/1.2 Cinzel,Georgia,serif;margin:0 0 7px}
-.panel h3{margin:0 0 6px;font-size:18px}
-.panel p{margin:6px 0}
-.hero-panel{background:var(--blk);color:#f4eadc;border:1px solid var(--blk);border-radius:19px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;position:relative}
-.hero-panel:after{content:"";position:absolute;right:-30px;top:-50px;width:180px;height:180px;border:1px solid rgba(232,188,101,.2);border-radius:50%;box-shadow:0 0 0 18px rgba(232,188,101,.035),0 0 0 38px rgba(232,188,101,.025);pointer-events:none}
-.hero-panel h2{font:700 20px/1.18 Cinzel,Georgia,serif;color:#f2c96c;margin:0 0 6px}
-.hero-panel p{color:#d4c6b7;margin:0 0 14px}
-.hero-top{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
-.progress-grid{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center;font-size:15px;position:relative;z-index:1}
-.progress-grid strong{color:#f2c96c;font-variant-numeric:tabular-nums}
-.progress-track{grid-column:1/-1;background:rgba(255,255,255,.14);height:7px;border-radius:99px;overflow:hidden}
-.progress-track i{height:100%;display:block;background:var(--gold2);border-radius:99px;transition:width .25s}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 15px;border:0;border-radius:12px;font-weight:750;font-size:16px;text-align:center;line-height:1.2;transition:transform .12s,filter .12s}
-.btn:active{transform:scale(.985)}.btn svg{width:19px;height:19px;flex:none}
-.btn.primary{background:var(--red);color:white}.btn.gold{background:var(--gold2);color:#241a10}.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink)}
-.btn.outline{background:transparent;border:1.5px solid var(--line);color:var(--ink)}.btn.good{background:var(--ok);color:white}.btn.bad{background:var(--bad);color:white}
-.btn.full{width:100%}.btn.small-btn{min-height:40px;padding:7px 12px;font-size:15px}
-.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn-row>*{flex:1}
-.search{position:relative;margin:17px 0 12px}.search svg{position:absolute;left:14px;top:15px;width:20px;height:20px;color:var(--mut);pointer-events:none}
-.search input{width:100%;height:52px;padding:0 14px 0 44px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:17px}
-.search input:focus{outline:none;border-color:var(--gold)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 9px;margin:0 0 8px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}.chips.wrap-chips{flex-wrap:wrap;overflow:visible}
-.chip{flex:none;min-height:41px;padding:8px 13px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:15px;font-weight:650;white-space:nowrap}
-.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.section-heading{display:flex;align-items:center;gap:10px;margin:25px 0 10px;font-size:19px;font-weight:800;line-height:1.25}
-.section-num{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font:700 14px Cinzel,Georgia,serif}
-.section-heading .count{margin-left:auto;color:var(--mut);font-size:14px;font-weight:600;white-space:nowrap}
-.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;box-shadow:var(--shadow);overflow:hidden}
-.qa summary{list-style:none;display:flex;align-items:flex-start;gap:11px;padding:14px;cursor:pointer;font-size:17px;font-weight:750;line-height:1.35;min-height:56px}
-.qa summary::-webkit-details-marker{display:none}.qa summary .qmark{flex:none;width:23px;height:23px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;color:transparent;margin-top:0}
-.qa summary .qmark svg{width:14px;height:14px;stroke:currentColor;stroke-width:3}
-.qa.done summary .qmark{background:var(--ok);border-color:var(--ok);color:white}
-.qa summary .chev{margin-left:auto;color:var(--mut);transition:transform .2s;flex:none;width:19px;height:19px}
-.qa[open] summary .chev{transform:rotate(180deg)}
-.answer{padding:0 17px 16px 48px;line-height:1.52}
-.answer p{margin:0 0 9px}.answer ul{margin:5px 0 10px;padding-left:20px}.answer li{margin:4px 0}
-.answer strong,.keyline{background:linear-gradient(transparent 59%,var(--mark) 59%);font-weight:800}
-.answer .note{padding:10px 12px;border-left:3px solid var(--gold);background:var(--card2);border-radius:0 10px 10px 0;margin:9px 0}
-.answer .mark-btn{margin-top:5px;min-height:39px;border:1.5px solid var(--ok);border-radius:99px;background:transparent;color:var(--ok);padding:6px 13px;font-size:14.5px;font-weight:800}
-.qa.done .mark-btn{background:var(--ok);color:white}
-.answer table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}
-.answer th,.answer td{border-bottom:1px solid var(--line);padding:7px 8px 7px 0;text-align:left;vertical-align:top}
-.answer th{color:var(--mut);font-size:14px}.answer td:first-child{font-weight:700}
-.callout{border-radius:13px;background:var(--card2);padding:12px 14px;margin:9px 0}
-.callout strong{color:var(--red)}:root[data-theme="dark"] .callout strong{color:var(--gold2)}
-.empty{text-align:center;padding:30px 12px;color:var(--mut)}
-.card-wrap{perspective:1200px;margin:16px 0 10px;cursor:pointer;user-select:none;-webkit-user-select:none}
-.flashcard{display:grid;transition:transform .42s cubic-bezier(.25,.7,.25,1);transform-style:preserve-3d}
-.card-wrap.flipped .flashcard{transform:rotateY(180deg)}
-.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:270px;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.face.front{background:var(--blk);color:#f4eadc;box-shadow:var(--shadow)}.face.back{transform:rotateY(180deg);background:var(--card);border:2px solid var(--gold2);align-items:flex-start;text-align:left;justify-content:flex-start}
-.face .tag{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);font-weight:800}
-.face .front-q{font:800 clamp(22px,5vw,27px)/1.28 "Alegreya Sans",sans-serif;margin:16px 0;text-wrap:balance}
-.face .tap-hint{color:#bcae9f;font-size:14px}.face .back-text{font-size:17px;line-height:1.5;margin-top:8px}
-.card-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--mut);font-size:14px}
-.quiz-top{display:flex;align-items:center;gap:11px;margin:2px 0 13px}
-.close-btn{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--mut)}
-.close-btn svg{width:19px;height:19px}
-.quiz-progress{height:8px;flex:1;border-radius:99px;background:var(--line);overflow:hidden}.quiz-progress i{display:block;height:100%;width:0;background:var(--gold2);border-radius:99px;transition:width .2s}
-.quiz-points{font-weight:800;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
-.quiz-kicker{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;margin:7px 0 4px}
-.quiz-question{font:800 clamp(21px,5vw,25px)/1.3 "Alegreya Sans",sans-serif;margin:5px 0 17px;text-wrap:balance}
-.option{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 13px;border:2px solid var(--line);border-radius:13px;background:var(--card);text-align:left;font-size:17px;font-weight:650;margin:0 0 9px;box-shadow:var(--shadow)}
-.option .letter{flex:none;width:30px;height:30px;border-radius:9px;background:var(--card2);display:grid;place-items:center;font:700 14px Cinzel,Georgia,serif;color:var(--mut)}
-.option.correct{border-color:var(--ok);background:var(--okbg)}.option.correct .letter{background:var(--ok);color:white}
-.option.incorrect{border-color:var(--bad);background:var(--badbg)}.option.incorrect .letter{background:var(--bad);color:white}
-.option:disabled{opacity:1;color:var(--ink);cursor:default}
-.feedback{display:flex;gap:10px;align-items:flex-start;border-radius:13px;padding:12px 13px;margin:12px 0;background:var(--okbg)}
-.feedback.wrong{background:var(--badbg)}.feedback .feedback-icon{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:white}
-.feedback.wrong .feedback-icon{background:var(--bad)}.feedback-icon svg{width:15px;height:15px;stroke:currentColor;stroke-width:3}
-.feedback p{margin:1px 0}.feedback strong{display:block;margin-bottom:2px}
-.result{background:var(--blk);color:#f4eadc;border-radius:18px;padding:21px;text-align:center;box-shadow:var(--shadow);margin-bottom:14px}
-.result .score{font:700 53px/1 Cinzel,Georgia,serif;color:#f2c96c;margin:9px 0 4px;font-variant-numeric:tabular-nums}
-.result .percentage{color:#cdbdab}.result .grade{display:inline-block;background:var(--gold2);color:#211815;border-radius:99px;padding:6px 14px;font-weight:800;margin:12px 0 0}
-.result .result-copy{font-size:18px;margin:12px 0 0}
-.result .mini-progress{height:7px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-top:15px}.result .mini-progress i{display:block;height:100%;background:var(--gold2)}
-.mode-tile{display:flex;align-items:center;gap:13px;width:100%;min-height:78px;border:1px solid var(--line);border-radius:15px;background:var(--card);padding:13px;text-align:left;box-shadow:var(--shadow);margin:0 0 10px}
-.mode-tile .tile-icon{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:var(--red);color:#fff}
-.mode-tile .tile-icon svg{width:22px;height:22px}.mode-tile .tile-copy{flex:1}.mode-tile strong{display:block;font-size:17.5px;line-height:1.2}.mode-tile small{display:block;color:var(--mut);font-size:14.5px;line-height:1.35;margin-top:4px}
-.mode-tile .tile-arrow{color:var(--gold);font-size:20px;font-weight:800}.mode-tile.featured{background:var(--blk);color:#f4eadc;border-color:var(--blk)}.mode-tile.featured small{color:#cdbdab}.mode-tile.featured .tile-icon{background:var(--gold2);color:#24190e}
-.timeline{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px;box-shadow:var(--shadow)}
-.timeline-item{display:grid;grid-template-columns:105px 1fr;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}.timeline-item:last-child{border-bottom:0}
-.timeline-item time{font:700 17px Cinzel,Georgia,serif;color:var(--red);white-space:nowrap}.timeline-item span{font-size:16px}
-.person{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line)}.person:last-child{border:0}.person .avatar{width:50px;height:50px;border-radius:14px;background:var(--card2);color:var(--red);display:grid;place-items:center;font:700 17px Cinzel,Georgia,serif}
-.person h3{margin:0;font-size:18px}.person p{margin:3px 0 0;color:var(--mut);font-size:15.5px}
-.prompt-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
-.prompt-box textarea{width:100%;min-height:125px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:12px;font-size:16px;resize:vertical;margin:9px 0}
-.prompt-box textarea:focus{outline:none;border-color:var(--gold)}.checklist{background:var(--card2);border-radius:12px;padding:12px 14px;margin:10px 0}.checklist ul{margin:6px 0 0;padding-left:19px}.checklist li{margin:4px 0}
-.year-input{width:100%;min-height:55px;border:2px solid var(--line);border-radius:13px;background:var(--card);padding:9px 14px;font-size:20px;font-weight:700}
-.year-input:focus{outline:none;border-color:var(--gold)}
-.badge{display:inline-flex;align-items:center;border-radius:99px;padding:4px 9px;font-size:13px;font-weight:800;background:var(--card2);color:var(--mut)}
-.source-list{display:grid;gap:9px}.source-list a{display:block;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;font-weight:700}.source-list a span{display:block;font-size:13.5px;color:var(--mut);font-weight:500;margin-top:2px}
-.divider{height:1px;background:var(--line);margin:15px 0}
-.footer-note{text-align:center;color:var(--mut);font-size:13.5px;line-height:1.4;margin:25px 0 5px}
-.toast{position:fixed;left:50%;bottom:calc(85px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;background:var(--blk);color:white;padding:10px 15px;border-radius:99px;box-shadow:0 5px 24px #0003;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}.toast.show{opacity:1}
-@media(max-width:440px){
- body{font-size:16.5px}.wrap,main{padding-left:13px;padding-right:13px}.top{padding-left:13px;padding-right:13px}.panel{padding:15px}.answer{padding:0 14px 15px}.qa summary{padding:13px;font-size:16.5px}.face{min-height:255px;padding:20px}.timeline-item{grid-template-columns:92px 1fr;gap:9px}.timeline-item time{font-size:15.5px}.bottom-nav button{font-size:11.5px}.hero-panel{padding:16px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>Eesti ajalugu – kordamine</title>
+  <style>
+    :root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#667085;--line:#e4e8f0;--accent:#3157c8;--accent2:#e9efff;--good:#16794b;--bad:#b42318;--shadow:0 10px 30px #17255412}
+    [data-theme="dark"]{--bg:#101827;--panel:#182235;--ink:#edf2ff;--muted:#aab5c8;--line:#2b3850;--accent:#91aaff;--accent2:#26375f;--good:#69d6a0;--bad:#ff8c83;--shadow:0 10px 30px #0003}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{background:linear-gradient(120deg,#172554,#3157c8);color:white;padding:44px 20px 34px}
+    .wrap{max-width:1050px;margin:auto;padding:0 20px}header h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 12px}header p{max-width:700px;color:#e3eaff;margin:0}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}button,.tab{border:0;border-radius:12px;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}
+    button{background:var(--accent);color:white}button.secondary,.tab{background:var(--accent2);color:var(--ink)}button:focus-visible,.tab:focus-visible,input:focus-visible{outline:3px solid #f5b942;outline-offset:2px}
+    main{padding:28px 0 60px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+    input{font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--panel);color:var(--ink);min-width:220px;flex:1}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab[aria-selected="true"]{background:var(--accent);color:white}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+    h2{margin:0 0 14px;font-size:1.45rem}h3{margin:0 0 8px;font-size:1.05rem}.muted{color:var(--muted)}
+    .topic{padding:17px 0;border-top:1px solid var(--line)}.topic:first-of-type{border-top:0}.topic p{margin:6px 0}
+    .question{font-weight:750}.answer{margin-top:7px}.hidden{display:none!important}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .flashcard{min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
+    .flashcard .big{font-size:1.2rem;font-weight:750}.pill{display:inline-block;background:var(--accent2);padding:4px 10px;border-radius:99px;font-size:.82rem;color:var(--ink)}
+    .progress{height:9px;background:var(--line);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0}
+    .quiz-option{display:block;width:100%;text-align:left;margin:8px 0;background:var(--accent2);color:var(--ink)}.quiz-option.correct{background:#d9f6e8;color:#145c3b}.quiz-option.wrong{background:#ffe3e0;color:#8f1d15}
+    [data-theme="dark"] .quiz-option.correct{background:#164b38;color:#b8f5d6}[data-theme="dark] .quiz-option.wrong{background:#5b2929;color:#ffd0cb}
+    .feedback{font-weight:700;margin-top:12px}.date-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.date-row input{max-width:300px}
+    footer{color:var(--muted);text-align:center;padding:25px}
+    @media(max-width:600px){header{padding-top:32px}.panel{padding:17px}.toolbar input{min-width:100%}}
+  </style>
 </head>
 <body>
-<header class="top">
- <div class="top-inner">
-  <div class="crest" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3 26 7v8c0 6-4 10-10 14C10 25 6 21 6 15V7l10-4Z" stroke="currentColor" stroke-width="1.7"/><path d="M10 12h12M10 16h12M10 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-  <div class="brand"><h1>Eesti ajalugu</h1><p>Kontrolltöö kordamine · õpik lk 62–84</p></div>
-  <div class="top-tools"><button class="icon-btn" id="themeToggle" aria-label="Vaheta heledat ja tumedat vaadet" title="Vaheta vaadet"></button></div>
- </div>
+<header>
+  <div class="wrap">
+    <span class="pill" style="background:#ffffff24;color:white">AJALOO KORDAMINE</span>
+    <h1>Eesti riigi sünd ja kahe maailmasõja vaheline aeg</h1>
+    <p>Korda olulisemaid sündmusi, õpi küsimuste ja vastustega ning kontrolli teadmisi väikese testiga.</p>
+    <nav aria-label="Lehe kiirlingid">
+      <button onclick="showSection('questions')">Kordamisküsimused</button>
+      <button class="secondary" onclick="showSection('cards')">Mälukaardid</button>
+      <button class="secondary" onclick="showSection('quiz')">Test</button>
+      <button class="secondary" onclick="showSection('dates')">Ajajoon</button>
+    </nav>
+  </div>
 </header>
-<main id="main" class="wrap" aria-live="polite"></main>
-<nav class="bottom-nav" aria-label="Põhinavigatsioon">
- <button class="active" data-view="learn"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg><span>Õpi</span></button>
- <button data-view="cards"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="13" height="16" rx="2"/><path d="M8 8h5M8 12h5M8 16h3M17 7h3v14H7v-1"/></svg><span>Kaardid</span></button>
- <button data-view="practice"><svg viewBox="0 0 24 24"><path d="m9 11 2 2 4-5M4 5h16v14H4z"/><path d="M8 3h8"/></svg><span>Harjuta</span></button>
- <button data-view="timeline"><svg viewBox="0 0 24 24"><path d="M5 4v16M5 6h14M5 12h10M5 18h14"/><circle cx="5" cy="6" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="18" r="2"/></svg><span>Ajajoon</span></button>
- <button data-view="mock"><svg viewBox="0 0 24 24"><path d="M6 3h12l3 3v15H3V3z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg><span>Proovi-KT</span></button>
-</nav>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<main class="wrap">
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Otsi märksõna või küsimust…" aria-label="Otsi teemadest" oninput="filterTopics()">
+    <button class="secondary" onclick="toggleTheme()" id="themeBtn">Tume vaade</button>
+  </div>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+      <div><strong>Sinu kordamine</strong><div class="muted" id="progressText">0 teemat läbi vaadatud</div></div>
+      <span class="pill" id="progressPct">0%</span>
+    </div>
+    <div class="progress" style="margin-top:12px"><span id="progressBar"></span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-questions" aria-selected="true" onclick="showSection('questions')">Küsimused ja vastused</button>
+    <button class="tab" id="tab-cards" aria-selected="false" onclick="showSection('cards')">Mälukaardid</button>
+    <button class="tab" id="tab-quiz" aria-selected="false" onclick="showSection('quiz')">Teadmiste test</button>
+    <button class="tab" id="tab-dates" aria-selected="false" onclick="showSection('dates')">Olulised aastaarvud</button>
+  </div>
+
+  <section id="questions">
+    <div class="panel">
+      <h2>Kordamisküsimused</h2>
+      <p class="muted">Vasta esmalt ise ja ava siis vastus. Märgi teema läbituks, kui oskad seda selgitada.</p>
+      <div id="topicList">
+        <article class="topic" data-key="iseseisvumine 24 veebruar 1918 manifest">
+          <h3>1. Eesti iseseisvumine</h3>
+          <p class="question">Millal ja kuidas kuulutati välja Eesti Vabariik?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">Eesti Vabariik kuulutati välja 24. veebruaril 1918. Iseseisvusmanifest avaldati esimest korda Pärnus ning seejärel Tallinnas. Manifest kuulutas Eesti iseseisvaks ja demokraatlikuks vabariigiks.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="vabadussõda 1918 1920">
+          <h3>2. Vabadussõda</h3>
+          <p class="question">Miks puhkes Vabadussõda ja millal see toimus?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">Vabadussõda toimus aastatel 1918–1920. Eesti võitles oma iseseisvuse kaitseks Nõukogude Venemaa vägede vastu ning sõja käigus tuli tõrjuda ka Landeswehri vägesid.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="tartu rahu 2 veebruar 1920">
+          <h3>3. Tartu rahu</h3>
+          <p class="question">Mis tähtsus oli Tartu rahul?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">Tartu rahu sõlmiti 2. veebruaril 1920 Eesti ja Nõukogude Venemaa vahel. Venemaa tunnustas selles Eesti iseseisvust ning sõjategevus lõppes.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="põhiseadus riigikogu president demokraatia">
+          <h3>4. Demokraatlik Eesti 1920. aastatel</h3>
+          <p class="question">Millised olid Eesti riigikorralduse olulised tunnused?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">Eesti oli parlamentaarne demokraatlik vabariik. Oluline roll oli Riigikogul, valitsusel ja põhiseadusel. Kodanikel oli õigus valida esindajaid ning tegutses mitu erakonda.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="1934 riigipööre vaikiv ajastu päts laidoner">
+          <h3>5. 1934. aasta riigipööre ja vaikiv ajastu</h3>
+          <p class="question">Mis muutus Eestis 1934. aastal?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">12. märtsil 1934 korraldasid Konstantin Päts ja Johan Laidoner riigipöörde. Poliitiliste vastaste tegevust piirati, erakondade tegevus peatati ning demokraatlik elu kitsenes. Seda perioodi nimetatakse vaikivaks ajastuks.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="molotovi ribbentropi pakt 1939 salaprotokoll">
+          <h3>6. Molotovi-Ribbentropi pakt</h3>
+          <p class="question">Mis oli 1939. aasta Molotovi-Ribbentropi pakti mõju Eestile?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">23. augustil 1939 sõlmisid Saksamaa ja Nõukogude Liit mittekallaletungilepingu, mille salaprotokollidega jagati Ida-Euroopa mõjusfäärideks. Eesti jäi Nõukogude Liidu mõjusfääri.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+        <article class="topic" data-key="1940 okupatsioon juuni annekteerimine">
+          <h3>7. Eesti okupeerimine 1940. aastal</h3>
+          <p class="question">Kuidas kaotas Eesti 1940. aastal iseseisvuse?</p>
+          <button class="secondary" onclick="toggleAnswer(this)">Näita vastust</button>
+          <p class="answer hidden">1940. aasta juunis esitas Nõukogude Liit Eestile ultimaatumi ja tõi riiki lisavägesid. Eesti okupeeriti ning sellele järgnes Eesti liitmine Nõukogude Liiduga. Iseseisev riigivõim likvideeriti.</p>
+          <label><input type="checkbox" class="done" onchange="updateProgress()"> Oskan selgitada</label>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cards" class="hidden">
+    <div class="panel">
+      <h2>Mälukaardid</h2><p class="muted">Mõtle vastus välja ja vajuta seejärel nuppu.</p>
+      <div class="grid" id="cardGrid">
+        <div class="panel flashcard"><span class="pill">Sündmus</span><div class="big">Millal kuulutati välja Eesti Vabariik?</div><button onclick="flipCard(this,'24. veebruaril 1918.')">Näita vastust</button></div>
+        <div class="panel flashcard"><span class="pill">Leping</span><div class="big">Millal sõlmiti Tartu rahu?</div><button onclick="flipCard(this,'2. veebruaril 1920.')">Näita vastust</button></div>
+        <div class="panel flashcard"><span class="pill">Mõiste</span><div class="big">Mida tähendab „vaikiv ajastu“?</div><button onclick="flipCard(this,'Periood pärast 1934. aasta riigipööret, mil demokraatlikku poliitilist tegevust piirati.')">Näita vastust</button></div>
+        <div class="panel flashcard"><span class="pill">Sündmus</span><div class="big">Millal sõlmiti Molotovi-Ribbentropi pakt?</div><button onclick="flipCard(this,'23. augustil 1939.')">Näita vastust</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="panel">
+      <h2>Teadmiste test</h2><p class="muted">Vali igale küsimusele üks vastus.</p>
+      <div id="quizArea"></div><button onclick="nextQuestion()" id="nextBtn">Järgmine küsimus</button>
+      <p id="quizScore" class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="dates" class="hidden">
+    <div class="panel">
+      <h2>Olulised aastaarvud</h2>
+      <div class="topic"><strong>24. veebruar 1918</strong><p class="muted">Eesti Vabariigi väljakuulutamine.</p></div>
+      <div class="topic"><strong>1918–1920</strong><p class="muted">Vabadussõda.</p></div>
+      <div class="topic"><strong>2. veebruar 1920</strong><p class="muted">Tartu rahu sõlmimine.</p></div>
+      <div class="topic"><strong>12. märts 1934</strong><p class="muted">Riigipööre ja vaikiva ajastu algus.</p></div>
+      <div class="topic"><strong>23. august 1939</strong><p class="muted">Molotovi-Ribbentropi pakti sõlmimine.</p></div>
+      <div class="topic"><strong>Juuni 1940</strong><p class="muted">Nõukogude okupatsioon Eestis.</p></div>
+    </div>
+  </section>
+  <footer>Õppematerjal kordamiseks. Kontrolli kuupäevi ja sõnastust ka oma õpetaja materjalidest.</footer>
+</main>
 <script>
-'use strict';
-(() => {
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const ICON={check:'<path d="m5 12 4 4L19 6"/>',chev:'<path d="m6 9 6 6 6-6"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',moon:'<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.6 8.6 0 1 0 20.5 14.5Z"/>',search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',brain:'<path d="M12 4a3 3 0 0 0-5.8-1 3.5 3.5 0 0 0-2 5.8A3.5 3.5 0 0 0 6 15a3 3 0 0 0 6-1zM12 4a3 3 0 0 1 5.8-1 3.5 3.5 0 0 1 2 5.8A3.5 3.5 0 0 1 18 15a3 3 0 0 1-6-1zM12 4v16"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',pen:'<path d="m4 20 4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16zM13.5 7.5l3 3"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>',shuffle:'<path d="m16 3 4 4-4 4M4 7h3c4 0 6 10 10 10h3M16 13l4 4-4 4M4 17h3c1.4 0 2.5-1.4 3.5-3"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',star:'<path d="m12 3 2.7 5.6 6.2.9-4.5 4.4 1.1 6.2-5.5-2.9-5.5 2.9 1.1-6.2-4.5-4.4 6.2-.9z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
-const icon=(n)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||ICON.book}</svg>`;
-
-// The question order and headings follow the uploaded revision sheet (pages 62–84).
-const sections=[
- {name:'Iseseisvuse sünd',items:[
-  {id:1,q:'Millised sündmused Euroopas ja Venemaal soodustasid Eesti omariikluse väljakuulutamist?',a:`<p><b>Venemaal:</b> 1917. aasta Veebruarirevolutsioon kukutas tsaari ja Oktoobrirevolutsioon tõi võimule bolševikud. Vene impeerium lagunes ning rahvaste enesemääramise küsimus muutus aktuaalseks.</p><p><b>Euroopas:</b> Esimene maailmasõda nõrgestas suuri impeeriume. Saksamaa kaotas sõja ja 1918. aasta novembris sõlmiti vaherahu. See tekitas piirkonnas võimuvaakumi ning võimaluse iseseisvus välja kuulutada.</p><div class="note">Mõte, mida vastuses rõhutada: <b>impeeriumide lagunemine + rahvaste enesemääramine + Saksamaa kaotus</b> lõid Eestile võimaluse.</div>`},
-  {id:2,q:'Millal kuulutati välja Eesti Vabariik?',a:`<p>Eesti Vabariik kuulutati välja <b>24. veebruaril 1918</b>. Iseseisvusmanifest kuulutas Eesti iseseisvaks demokraatlikuks vabariigiks.</p><p>Kuupäev on Eesti Vabariigi aastapäev.</p>`}
- ]},
- {name:'Vabadussõda',items:[
-  {id:3,q:'Miks alustas Nõukogude Venemaa 1918. aasta sügisel Eesti ja teiste Balti riikide vastu sõda? Nimeta kaks põhjust.',a:`<ol><li>Bolševikud soovisid taastada endise Vene impeeriumi alasid ja saada kontrolli piirkonna üle.</li><li>Nad tahtsid levitada kommunistlikku revolutsiooni läände ehk laiendada bolševike võimu.</li></ol><p>Saksamaa oli Esimeses maailmasõjas kaotanud ja tema väed hakkasid lahkuma. Nõukogude Venemaa kasutas tekkinud olukorda ära.</p>`},
-  {id:4,q:'Kirjelda Vabadussõja algust: kuupäev, Rahvaväe loomine, koolipoisid, välisabi, soomusrongid ja Töörahva Kommuun.',a:`<p><b>28. novembril 1918</b> ründas Punaarmee Narvat – algas Vabadussõda. Eesti sõjavägi oli alguses väike ja halvasti varustatud, mistõttu tuli taanduda.</p><ul><li><b>Rahvavägi:</b> Eesti Ajutine Valitsus kuulutas välja mobilisatsiooni ning hakkas looma oma sõjaväge.</li><li><b>Koolipoisid:</b> rindele läksid vabatahtlikena õppursõdurid, koolipoisid ja üliõpilased.</li><li><b>Välisabi:</b> Eestit toetas Briti laevastik; Soomest saabus vabatahtlikke, samuti saadi abi Rootsist ja Taanist.</li><li><b>Soomusrongid:</b> raudteevagunid kohandati soomuse ja relvadega. Need said kiiresti liikuda ning toetasid vägesid rindel. Nende arendamisega seostub Johan Pitka.</li><li><b>Eestimaa Töörahva Kommuun:</b> 29. novembril 1918 kuulutati Narvas välja bolševike loodud nõukogude võim, mida Nõukogude Venemaa esitles iseseisva riigina.</li></ul><div class="note">Jäta meelde järjestus: <b>28.11.1918 Narva rünnak → Rahvaväe loomine ja välisabi → Eesti vägede vastupealetung.</b></div>`},
-  {id:5,q:'Landeswehri sõda: kes sõdisid, millal ja kuidas? Miks tähistatakse Võidupüha?',a:`<p>Landeswehri sõda toimus <b>1919. aasta juunis</b> Lätis. Eesti väed võitlesid koos Läti üksustega Balti saksa maakaitseväe ehk Landeswehri ja Saksa Rauddiviisi vastu.</p><p>Oluline oli <b>Võnnu (Cēsise) lahing</b>, kus Eesti ja Läti väed saavutasid võidu. Võit peatas Landeswehri püüdlused oma võimu piirkonnas kehtestada.</p><p><b>23. juuni</b> on Eestis Võidupüha, sest sel päeval 1919 saavutati Võnnu all otsustav võit.</p>`},
-  {id:6,q:'Millal ja millega lõppes Eesti Vabadussõda? Kes võitis?',a:`<p>Vabadussõja sõjategevus lõppes vaherahuga <b>3. jaanuaril 1920</b>. Eesti oli saavutanud oma eesmärgi ja kaitsnud iseseisvust.</p><p><b>2. veebruaril 1920</b> sõlmiti Tartu rahu Eesti Vabariigi ja Nõukogude Venemaa vahel. Nõukogude Venemaa tunnustas lepingus Eesti iseseisvust.</p><div class="note">Ära aja kuupäevi segamini: <b>3. jaanuar 1920 – vaherahu ja sõjategevuse lõpp; 2. veebruar 1920 – Tartu rahu.</b></div>`}
- ]},
- {name:'Põhiseadus ja demokraatia',items:[
-  {id:7,q:'Mille poolest erines 1920. aasta põhiseadus praegusest Eesti põhiseadusest?',a:`<table><thead><tr><th>1920. aasta põhiseadus</th><th>Praegune põhiseadus</th></tr></thead><tbody><tr><td>Ühekojaline 100-liikmeline Riigikogu</td><td>Ühekojaline 101-liikmeline Riigikogu</td></tr><tr><td>Riigikogu valiti 3 aastaks</td><td>Riigikogu valitakse 4 aastaks</td></tr><tr><td>Presidenti ei olnud</td><td>On eraldi riigipea – president</td></tr><tr><td>Valitsust juhtis riigivanem</td><td>Valitsust juhib peaminister</td></tr><tr><td>Rahval oli rahvaalgatuse ja rahvahääletuse õigus</td><td>Kehtib teistsugune põhiseaduslik korraldus; rahvaalgatuse õigust samal kujul ei ole</td></tr></tbody></table><p>1920. aasta põhiseadus andis Riigikogule väga suure võimu. Presidenti eraldi riigipeana ei olnud ning valitsus vastutas Riigikogu ees.</p>`},
-  {id:8,q:'Kas Eesti oli 1920–1934 demokraatlik riik? Põhjenda viie väitega.',a:`<p><b>Jah, Eesti oli parlamentaarne demokraatia.</b> Seda näitavad näiteks järgmised tunnused:</p><ol><li>Riigikogu valiti vabadel valimistel.</li><li>Tegutses mitu erakonda ja inimesed said poliitikas osaleda.</li><li>Riigikogu oli keskne seadusandlik võimuorgan.</li><li>Ajakirjandus ja avalik arutelu said tegutseda ning poliitikat võis kritiseerida.</li><li>Põhiseadus kaitses kodanike õigusi; kasutati ka rahvahääletusi ja rahvaalgatust.</li></ol><div class="note">Tasakaalustatud lisamärkus: demokraatiaga kaasnesid sagedased valitsuste vahetumised ja poliitiline ebastabiilsus, kuid see ei muutnud riiki iseenesest mittedemokraatlikuks.</div>`}
- ]},
- {name:'Poliitiline kriis ja 1934. aasta riigipööre',items:[
-  {id:9,q:'Mis oli 1. detsembri 1924. aasta mässukatse eesmärk?',a:`<p>Kommunistide eesmärk oli <b>kukutada Eesti Vabariigi seaduslik valitsus ja kehtestada kommunistlik võim</b>. Mässukatset toetati Nõukogude Venemaalt. See suruti Tallinnas samal päeval maha.</p><p>See sündmus näitas, et Eesti iseseisvust ähvardas jätkuvalt väljastpoolt juhitud kommunistlik õõnestustegevus.</p>`},
-  {id:10,q:'Nimeta Eesti majanduselu kolm iseloomulikku joont 1918–1930 ja 1934–1939.',a:`<table><thead><tr><th>1918–1930</th><th>1934–1939</th></tr></thead><tbody><tr><td><b>Üleminek</b> Vene impeeriumi majandusruumist iseseisva riigi majanduseks; tööstus pidi uute oludega kohanema.</td><td><b>Taastumine</b> pärast ülemaailmset majanduskriisi; tootmine ja eksport elavnesid.</td></tr><tr><td><b>Põllumajandus</b> oli väga tähtis; maareform lõi juurde talusid ja maaomanikke.</td><td><b>Riigi sekkumine</b> ja majanduse kavandamine suurenesid; riik toetas investeeringuid.</td></tr><tr><td><b>Tööstuse ümberkorraldamine</b>; 1928. aastal võeti kasutusele Eesti kroon.</td><td><b>Kohalikel ressurssidel põhinev tööstus</b> (põlevkivi, turvas, keemiatööstus) ning piima- ja toiduainete tootmine; eksporditi näiteks võid.</td></tr></tbody></table><p>Ülemaailmne majanduskriis tabas Eestit 1929–1933. Tööstuse elavnemine algas 1934. aastal.</p>`},
-  {id:11,q:'Milles seisnes 1919. aasta maareformi tähtsus Eesti ajaloos?',a:`<p>Asutav Kogu võttis <b>10. oktoobril 1919</b> vastu maaseaduse. Mõisamaad riigistati ning osa maast jagati väiketalunikele ja uute talude rajajatele.</p><ul><li>Vähendati suurmõisate ja baltisaksa mõisnike maaomandit.</li><li>Maata inimesed said võimaluse maad saada ning tekkis palju uusi talusid ehk asundustalusid.</li><li>Maareform muutis maaomandit ja tugevdas Eesti riigi sotsiaalset ning majanduslikku alust.</li></ul><p>Maareform aitas siduda inimeste huvi oma maa ja oma riigi püsimisega.</p>`},
-  {id:12,q:'Kes olid vabadussõjalased ja milline oli nende roll 1930. aastate esimesel poolel?',a:`<p>Vabadussõjalased ehk <b>vapsid</b> olid Vabadussõja veteranide ühendustest välja kasvanud liikumine. 1930. aastate alguses muutusid nad mõjukaks poliitiliseks jõuks.</p><p>Nad kritiseerisid senist erakondlikku süsteemi ja valitsuste sagedast vahetumist ning soovisid tugevat riigipead. Nende toetusel korraldati põhiseaduse muutmise kampaania ning 1933. aasta rahvahääletusel võeti vastu oluline põhiseaduse muudatus.</p><p>Vapside kasvav toetus oli üks tegureid, mida Päts ja Laidoner kasutasid 1934. aasta riigipöörde põhjendamisel.</p>`},
-  {id:13,q:'Millal toimus Pätsi-Laidoneri riigipööre, miks ja mis sellele järgnes?',a:`<p>Riigipööre toimus <b>12. märtsil 1934</b>. Konstantin Päts ja Johan Laidoner kehtestasid kogu riigis kaitseseisukorra. Üheks ajendiks oli vabadussõjalaste liikumise tugevnemine ja kartus, et nad võidavad eelseisvad valimised. Võimu haaramist põhjendati ka väidetava riigipöördeohuga.</p><p>Pärast riigipööret suleti vabadussõjalaste organisatsioonid, juhte arreteeriti, poliitilisi koosolekuid piirati ning Riigikogu ja riigivanema valimised lükati edasi. Riigikogu ei saanud enam tavapäraselt kokku tulla.</p><div class="note">Ajalooline täpsustus: Pätsi valitsus väitis, et vapsid kavandasid riigipööret, kuid selle väidetava plaani olemasolu on ajalookäsitluses vaieldud. Kontrolltöös on oluline teada kuupäeva ja tagajärgi.</div>`}
- ]},
- {name:'Vaikiv ajastu ja võrdlus',items:[
-  {id:14,q:'Nimeta viis vaikiva ajastu tunnust ja selgita 1937/1938. aasta põhiseaduse muudatusi.',a:`<p><b>Vaikiv ajastu (1934–1940)</b> oli autoritaarse valitsemise periood, mil demokraatlik poliitiline konkurents oli piiratud.</p><ol><li>Võim koondus Konstantin Pätsi kätte.</li><li>Erakondade tegevus peatati või keelati ning poliitiline konkurents kadus.</li><li>Riigikogu töö oli takistatud; parlamenti ei kutsutud tavapäraselt kokku.</li><li>Ajakirjandust kontrolliti ja kehtestati tsensuur.</li><li>Poliitilisi koosolekuid, meeleavaldusi ja vastaste tegevust piirati; valimisi lükati edasi.</li></ol><p><b>1937/1938. aasta põhiseadus:</b> Rahvuskogu võttis uue põhiseaduse vastu 28. juulil 1937 ja see jõustus 1. jaanuaril 1938. Eesti sai presidendi ning kahekojalise Riigikogu: 80-liikmelise Riigivolikogu ja 40-liikmelise Riiginõukogu. President sai valitsuse moodustamisel suure rolli. Konstantin Päts valiti presidendiks 24. aprillil 1938.</p>`},
-  {id:15,q:'Võrdle demokraatlikku ajajärku (1920–1934) ja autoritaarset perioodi (1934–1940): kolm sarnasust ja kolm erinevust.',a:`<p><b>Kolm sarnasust</b></p><ol><li>Eesti oli mõlemal perioodil rahvusvaheliselt iseseisev riik kuni 1940. aasta okupatsioonini.</li><li>Riigil olid valitsus, ametiasutused ja kohtusüsteem.</li><li>Jätkus Eesti majanduse, hariduse ja kultuurielu arendamine.</li></ol><p><b>Kolm erinevust</b></p><table><thead><tr><th>1920–1934</th><th>1934–1940</th></tr></thead><tbody><tr><td>Mitu erakonda ja poliitiline konkurents</td><td>Erakondade tegevus keelati või peatati</td></tr><tr><td>Vabad valimised ja aktiivne Riigikogu</td><td>Valimisi lükati edasi ning Riigikogu töö oli piiratud</td></tr><tr><td>Parlamentaarne kord, eraldi presidenti polnud</td><td>Võim koondus riigipea kätte; 1938. aastast oli president ja kahekojaline parlament</td></tr></tbody></table>`}
- ]},
- {name:'Kultuur, haridus ja igapäevaelu',items:[
-  {id:16,q:'Iseloomusta Eesti kultuurielu aastatel 1920–1940.',a:`<ul><li><b>Rahvuslik identiteet:</b> arendati eesti keelt, kirjandust, kunsti, muusikat ja rahvuslikke traditsioone.</li><li><b>Kõrgkultuur:</b> arenesid professionaalne kirjandus, teater, kujutav kunst ja klassikaline muusika. <b>Rahvakultuur:</b> rahvalaulud, rahvatants, käsitöö ja kohalikud seltsid.</li><li><b>Kultuurkapital:</b> seadus võeti vastu 5. veebruaril 1925. See aitas toetada kirjanikke, kunstnikke, muusikuid ja teisi loovisikuid.</li><li><b>Kultuurautonoomia:</b> 1925. aasta seadus võimaldas vähemusrahvustel oma kultuurielu ja haridust omavalitsuslikult korraldada.</li><li><b>Haridus ja Tartu Ülikool:</b> Tartu Ülikool avati Eesti Vabariigi ülikoolina 1. detsembril 1919 ning õppetöö toimus eesti keeles.</li><li><b>Üldlaulupeod ja kultuurisidemed:</b> laulupeod ühendasid rahvast; Eesti kunstnikud, teadlased ja muusikud suhtlesid Euroopa kultuuriruumiga.</li><li><b>Elulaad:</b> levisid raadio, kino, sport ja linnalikud vaba aja veetmise viisid; tehnika ja tarbimine muutusid nähtavamaks.</li></ul>`}
- ]},
- {name:'Olulised inimesed',items:[
-  {id:17,q:'Kes olid ja mida tegid A. H. Tammsaare, J. Tõnisson, K. Päts, P. Keres, K. Palusalu ja J. Poska?',a:`<div class="person"><div class="avatar">AT</div><div><h3>A. H. Tammsaare</h3><p>Kirjanik Anton Hansen Tammsaare. Tema tuntumaid teoseid on romaanisari <b>„Tõde ja õigus“</b>, üks eesti kirjanduse tähtteoseid.</p></div></div><div class="person"><div class="avatar">JT</div><div><h3>Jaan Tõnisson</h3><p>Riigitegelane, ajakirjanik ja ajalehe <b>Postimees</b> juht. Oli rahvusliku liikumise eestvedaja, peaminister ja riigivanem; kaitses eestlust ja hiljem demokraatiat.</p></div></div><div class="person"><div class="avatar">KP</div><div><h3>Konstantin Päts</h3><p>Eesti poliitik ja riigivanem. Temast sai 1938. aastal Eesti Vabariigi esimene president; koos Johan Laidoneriga viis ta 1934. aastal läbi riigipöörde.</p></div></div><div class="person"><div class="avatar">PK</div><div><h3>Paul Keres</h3><p>Eesti rahvusvaheliselt tuntud <b>maletaja</b>, kellest sai 1930. aastatel üks maailma tugevamaid maletajaid.</p></div></div><div class="person"><div class="avatar">KPa</div><div><h3>Kristjan Palusalu</h3><p>Eesti maadleja. Võitis 1936. aasta Berliini olümpiamängudel raskekaalus kaks kuldmedalit: kreeka-rooma ja vabamaadluses.</p></div></div><div class="person"><div class="avatar">JP</div><div><h3>Jaan Poska</h3><p>Eesti jurist ja diplomaat. Juhtis Eesti delegatsiooni Tartu rahuläbirääkimistel ning oli Eesti välisminister.</p></div></div>`}
- ]},
- {name:'Aastaarvud ja mõisted',items:[
-  {id:18,q:'Kirjuta olulised aastaarvud.',a:`<table><tbody><tr><td>Eesti Vabariigi väljakuulutamine</td><td><b>24. veebruar 1918</b></td></tr><tr><td>Tartu rahu</td><td><b>2. veebruar 1920</b></td></tr><tr><td>Vabadussõda</td><td><b>28.11.1918 – 03.01.1920</b></td></tr><tr><td>Esimene Eesti põhiseadus</td><td><b>1920</b> (vastu võetud 15. juunil)</td></tr><tr><td>K. Pätsi valimine presidendiks</td><td><b>24. aprill 1938</b></td></tr><tr><td>K. Pätsi riigipööre ja vaikiva ajastu algus</td><td><b>12. märts 1934</b></td></tr></tbody></table>`},
-  {id:19,q:'Kirjuta mõiste või sündmuse nimi.',a:`<table><tbody><tr><td>Eestlaste võitlus iseseisvuse säilitamise nimel Nõukogude Venemaaga</td><td><b>Vabadussõda</b></td></tr><tr><td>Eesti ja Balti saksa maakaitseväe relvakonflikt 1919. aastal</td><td><b>Landeswehri sõda</b></td></tr><tr><td>Valitsusjuht, kes täitis ka mõningaid riigipea ülesandeid</td><td><b>Riigivanem</b></td></tr><tr><td>Maareformiga loodud uued talud</td><td><b>Asundustalud</b></td></tr><tr><td>Vabadussõja veteranide poliitiline liikumine</td><td><b>Vabadussõjalased ehk vapsid</b></td></tr><tr><td>Autoritaarse valitsemise periood pärast 1934. aasta riigipööret</td><td><b>Vaikiv ajastu</b></td></tr></tbody></table>`}
- ]}
-];
-const allQuestions=sections.flatMap((s,si)=>s.items.map(q=>({...q,section:si,sectionName:s.name})));
-const dates=[
- {date:'1918',detail:'24. veebruar – Eesti Vabariigi väljakuulutamine.',answer:'1918',q:'Mis aastal kuulutati välja Eesti Vabariik?'},
- {date:'1918',detail:'28. november – Vabadussõja algus; Punaarmee ründas Narvat.',answer:'1918',q:'Mis aastal algas Vabadussõda?'},
- {date:'1919',detail:'10. oktoober – Asutav Kogu võttis vastu maaseaduse.',answer:'1919',q:'Mis aastal võeti vastu maaseadus?'},
- {date:'1920',detail:'3. jaanuar – vaherahu; 2. veebruar – Tartu rahu.',answer:'1920',q:'Mis aastal sõlmiti Tartu rahu?'},
- {date:'1920',detail:'15. juuni – esimene põhiseadus võeti vastu.',answer:'1920',q:'Mis aastal võeti vastu esimene põhiseadus?'},
- {date:'1924',detail:'1. detsember – kommunistide riigipöördekatse Tallinnas.',answer:'1924',q:'Mis aastal toimus 1. detsembri mässukatse?'},
- {date:'1925',detail:'Kultuurkapitali seadus ja vähemusrahvuste kultuurautonoomia seadus.',answer:'1925',q:'Mis aastal võeti vastu Kultuurkapitali seadus?'},
- {date:'1934',detail:'12. märts – Pätsi-Laidoneri riigipööre; vaikiva ajastu algus.',answer:'1934',q:'Mis aastal toimus Pätsi-Laidoneri riigipööre?'},
- {date:'1937',detail:'28. juuli – Rahvuskogu võttis vastu uue põhiseaduse.',answer:'1937',q:'Mis aastal võttis Rahvuskogu vastu uue põhiseaduse?'},
- {date:'1938',detail:'1. jaanuar – uus põhiseadus jõustus; 24. aprill – Päts valiti presidendiks.',answer:'1938',q:'Mis aastal valiti Konstantin Päts presidendiks?'}
-];
-const cards=[
- {type:'Kuupäev',q:'Millal kuulutati välja Eesti Vabariik?',a:'24. veebruaril 1918.',detail:'1918'},
- {type:'Kuupäev',q:'Millal algas Vabadussõda?',a:'28. novembril 1918, kui Punaarmee ründas Narvat.',detail:'1918'},
- {type:'Kuupäev',q:'Millal lõppes Vabadussõja sõjategevus?',a:'3. jaanuaril 1920 sõlmitud vaherahuga.',detail:'1920'},
- {type:'Kuupäev',q:'Millal sõlmiti Tartu rahu?',a:'2. veebruaril 1920.',detail:'1920'},
- {type:'Kuupäev',q:'Millal toimus Pätsi-Laidoneri riigipööre?',a:'12. märtsil 1934.',detail:'1934'},
- {type:'Kuupäev',q:'Millal valiti Konstantin Päts presidendiks?',a:'24. aprillil 1938.',detail:'1938'},
- {type:'Mõiste',q:'Mis oli Landeswehri sõda?',a:'1919. aasta juunis toimunud sõda, kus Eesti ja Läti väed võitlesid Balti saksa maakaitseväe ja Saksa Rauddiviisi vastu.'},
- {type:'Mõiste',q:'Kes oli riigivanem?',a:'1920. aasta põhiseaduse järgi valitsuse juht, kellel olid ka mõned riigipea esindusülesanded. Eraldi presidenti polnud.'},
- {type:'Mõiste',q:'Mis olid asundustalud?',a:'Maareformi tulemusel mõisamaadele rajatud uued talud.'},
- {type:'Mõiste',q:'Kes olid vapsid?',a:'Vabadussõja veteranide ühendustest välja kasvanud poliitiline liikumine, mis muutus 1930. aastate alguses mõjukaks.'},
- {type:'Mõiste',q:'Mis oli vaikiv ajastu?',a:'Pärast 12. märtsi 1934 riigipööret kujunenud autoritaarne periood, mil poliitilisi õigusi ja tegevust piirati.'},
- {type:'Mõiste',q:'Mis oli Eestimaa Töörahva Kommuun?',a:'29. novembril 1918 Narvas välja kuulutatud bolševike juhitud nõukogude võim, mida Nõukogude Venemaa kasutas Eesti vastu.'},
- {type:'Isik',q:'Mida seostatakse Jaan Poskaga?',a:'Ta juhtis Eesti delegatsiooni Tartu rahuläbirääkimistel.'},
- {type:'Isik',q:'Mida seostatakse A. H. Tammsaarega?',a:'Kirjanik ja romaanisarja „Tõde ja õigus“ autor.'},
- {type:'Isik',q:'Mida seostatakse Jaan Tõnissoniga?',a:'Riigimees, ajakirjanik ja Postimehe juht; eestluse ning demokraatia eest seisja.'},
- {type:'Isik',q:'Mida seostatakse Paul Keresega?',a:'Eesti rahvusvaheliselt tuntud maletaja ja suurmeister.'},
- {type:'Isik',q:'Mida saavutas Kristjan Palusalu 1936. aasta olümpial?',a:'Võitis raskekaalus kuldmedali nii kreeka-rooma kui ka vabamaadluses.'},
- {type:'Isik',q:'Mida seostatakse Konstantin Pätsiga?',a:'Eesti riigivanem, 1934. aasta riigipöörde juht ja Eesti esimene president alates 1938. aastast.'}
-];
-const mc=[
- {q:'Mis kuupäeval kuulutati välja Eesti Vabariik?',o:['24. veebruar 1918','28. november 1918','2. veebruar 1920','12. märts 1934'],c:0,e:'Eesti Vabariik kuulutati välja 24. veebruaril 1918.' ,t:0},
- {q:'Milline olukord aitas Eestil 1918. aastal iseseisvuda?',o:['Vene impeeriumi lagunemine ja Saksamaa lüüasaamine','Rootsi liitumine Venemaaga','Esimese maailmasõja algus','Mõisnike võimu tugevnemine'],c:0,e:'Vene impeeriumi lagunemine ja Saksamaa kaotus lõid võimaluse Eesti iseseisvuse väljakuulutamiseks.',t:0},
- {q:'Milline sündmus alustas Vabadussõda?',o:['Tartu rahu sõlmimine','Punaarmee rünnak Narvale','Võnnu lahing','Pätsi riigipööre'],c:1,e:'28. novembril 1918 ründas Punaarmee Narvat.',t:1},
- {q:'Millal sõlmiti Tartu rahu?',o:['3. jaanuaril 1920','15. juunil 1920','2. veebruaril 1920','24. veebruaril 1918'],c:2,e:'Tartu rahu sõlmiti 2. veebruaril 1920.',t:1},
- {q:'Millal tähistatakse Võidupüha Võnnu lahingu võidu auks?',o:['9. mail','23. juunil','1. detsembril','24. aprillil'],c:1,e:'23. juunil 1919 saavutasid Eesti ja Läti väed Võnnu all võidu.',t:1},
- {q:'Milline oli 1920. aasta põhiseaduse järgi riigipea korraldus?',o:['President juhtis valitsust','Eraldi presidenti ei olnud; valitsust juhtis riigivanem','Riigikogu esimees oli president','Riigipead valis otse rahvas'],c:1,e:'1920. aasta põhiseadus ei loonud eraldi presidendi ametikohta.',t:2},
- {q:'Milline tunnus näitab, et Eesti oli 1920–1934 demokraatlik?',o:['Erakondade tegevus oli keelatud','Ajalehti tsenseeriti','Riigikogu valiti ning erakonnad said tegutseda','Valimised lükati edasi'],c:2,e:'Demokraatiat näitasid valimised, erakondade tegevus ja avalik poliitiline arutelu.',t:2},
- {q:'Mis oli 1. detsembri 1924. aasta mässukatse eesmärk?',o:['Taastada monarhia','Kukutada Eesti valitsus ja kehtestada kommunistlik võim','Luua Balti liit','Lõpetada maareform'],c:1,e:'Mässukatse eesmärk oli kukutada Eesti Vabariigi valitsus ja kehtestada kommunistlik kord.',t:3},
- {q:'Milline väide kirjeldab 1934–1939 Eesti majandust kõige paremini?',o:['Põllumajandus ja tööstus kadusid','Majandus taastus ning riik toetas rohkem tootmist ja investeeringuid','Eesti loobus täielikult ekspordist','Kogu tööstus läks välisriikide omandusse'],c:1,e:'Pärast majanduskriisi algas taastumine; riigi roll ja investeeringud suurenesid ning arenes kohalikel ressurssidel põhinev tööstus.',t:3},
- {q:'Milline väide kirjeldab maareformi?',o:['Mõisamaad riigistati ja jagati muu hulgas uute talude loomiseks','Kõik talud muudeti riigi omandiks','Maa anti ainult linnadele','Maareform toimus 1938. aastal'],c:0,e:'1919. aasta maaseadus võimaldas mõisamaad riigistada ja uusi talusid rajada.',t:3},
- {q:'Kes olid vabadussõjalased ehk vapsid?',o:['Ainult välismaa diplomaadid','Vabadussõja veteranide liikumisest kasvanud poliitiline jõud','Tartu Ülikooli õppejõud','Soomusrongide meeskond'],c:1,e:'Vabadussõjalaste liikumine kasvas välja Vabadussõja veteranide ühendustest.',t:3},
- {q:'Mis kuupäeval toimus Pätsi-Laidoneri riigipööre?',o:['1. detsember 1924','23. juuni 1919','12. märts 1934','24. aprill 1938'],c:2,e:'Riigipööre toimus 12. märtsil 1934.',t:4},
- {q:'Mis muutus 1938. aasta põhiseadusega?',o:['Eesti sai ühekojalise 100-liikmelise parlamendi ja presidendita korra','Eesti sai presidendi ja kahekojalise Riigikogu','Taastati mõisnike omavalitsus','Riigikogu saadeti lõplikult laiali'],c:1,e:'1938. aasta põhiseadus nägi ette presidendi ning Riigivolikogust ja Riiginõukogust koosneva parlamendi.',t:4},
- {q:'Millal avati Tartu Ülikool Eesti Vabariigi ülikoolina eesti õppekeelega?',o:['1. detsembril 1919','24. veebruaril 1918','5. veebruaril 1925','1. jaanuaril 1938'],c:0,e:'Tartu Ülikool avati Eesti Vabariigi ülikoolina 1. detsembril 1919.',t:5},
- {q:'Mis oli Kultuurkapitali üks peamisi ülesandeid?',o:['Sõjaväe rahastamine','Loovisikute ja kultuuri toetamine','Maa ümberjagamine','Valimiste korraldamine'],c:1,e:'Kultuurkapital loodi kultuuri ja loovisikute toetamiseks; seadus võeti vastu 1925. aastal.',t:5},
- {q:'Mida võimaldas 1925. aasta kultuurautonoomia seadus vähemusrahvustele?',o:['Oma kultuurielu ja hariduse korraldamist','Eesti riigist lahkumist','Oma sõjaväe loomist','Riigikogu valimiste juhtimist'],c:0,e:'Seadus võimaldas vähemusrahvustel oma kultuurielu ja haridust omavalitsuslikult korraldada.',t:5},
- {q:'Kes oli Jaan Poska?',o:['Maalikunstnik','Male suurmeister','Tartu rahuläbirääkimiste Eesti delegatsiooni juht','Kahekordne olümpiavõitja'],c:2,e:'Jaan Poska juhtis Eesti delegatsiooni Tartu rahuläbirääkimistel.',t:6},
- {q:'Millise saavutusega on Kristjan Palusalu eriti tuntud?',o:['Maailmameister males','Kaks maadluse olümpiakulda 1936. aastal','Tartu Ülikooli rajaja','Eesti esimene president'],c:1,e:'Palusalu võitis 1936. aasta Berliini olümpial kaks raskekaalu maadlus-kulda.',t:6},
- {q:'Kes kirjutas „Tõe ja õiguse“?',o:['Jaan Tõnisson','Paul Keres','A. H. Tammsaare','Jaan Poska'],c:2,e:'„Tõde ja õigus“ on A. H. Tammsaare tuntud romaanisari.',t:6},
- {q:'Millega seostub Jaan Tõnisson?',o:['Tartu rahuläbirääkimiste juhtimisega','Postimehe juhtimise ja Eesti riigieluga','Olümpiavõiduga maadluses','Malemängu maailmatasemel saavutustega'],c:1,e:'Jaan Tõnisson oli riigimees ja ajakirjanik ning juhtis Postimeest.',t:6},
- {q:'Kes oli Paul Keres?',o:['Kirjanik','Riigivanem','Eesti maletaja ja suurmeister','Diplomaat'],c:2,e:'Paul Keres oli rahvusvaheliselt tuntud Eesti maletaja ja suurmeister.',t:6},
- {q:'Mida seostatakse Konstantin Pätsiga?',o:['Eesti esimese presidendi amet ja 1934. aasta riigipööre','Tartu Ülikooli taasavamisega','Kahe maadluse olümpiakullaga','„Tõe ja õiguse“ kirjutamisega'],c:0,e:'Konstantin Pätsist sai 1938. aastal Eesti esimene president; ta juhtis koos Johan Laidoneriga 1934. aasta riigipööret.',t:6},
- {q:'Mis aastal võeti vastu Eesti esimene põhiseadus?',o:['1918','1919','1920','1934'],c:2,e:'Asutav Kogu võttis esimese põhiseaduse vastu 15. juunil 1920.',t:2},
- {q:'Millal valiti Konstantin Päts Eesti esimeseks presidendiks?',o:['1920','1924','1934','1938'],c:3,e:'Konstantin Päts valiti presidendiks 24. aprillil 1938.',t:4}
-];
-const longPrompts=[
- {q:'Selgita Vabadussõja algust ja nimeta vähemalt neli olulist asjaolu.',keys:['28. november 1918','Punaarmee rünnak Narvale','Rahvavägi','koolipoisid','välisabi','soomusrongid','Töörahva Kommuun'],hint:'Kirjelda sündmusi algusjärjekorras. Ära piirdu ainult kuupäevaga.'},
- {q:'Too viis põhjendust, miks Eesti oli 1920–1934 demokraatlik riik.',keys:['Riigikogu valimised','erakonnad','ajakirjandus','kodanikuõigused','rahvahääletus','rahvaalgatus'],hint:'Selgita, kuidas inimesed said poliitikas osaleda ja võimu kontrollida.'},
- {q:'Too välja viis vaikiva ajastu tunnust ja selgita, mis toimus pärast 12. märtsi 1934.',keys:['12. märts 1934','kaitseseisukord','erakondade tegevus peatati','valimised lükati edasi','Riigikogu töö peatati','tsensuur','Pätsi võim'],hint:'Seosta kuupäev, meetmed ja võimu koondumine.'},
- {q:'Võrdle demokraatlikku ja autoritaarset perioodi kolme sarnasuse ja kolme erinevuse abil.',keys:['iseseisev riik','valitsus ja kohtud','majandus ja kultuur','erakonnad','valimised','Riigikogu','president'],hint:'Tee vastuses kaks eraldi loendit: sarnasused ja erinevused.'},
- {q:'Iseloomusta Eesti kultuurielu aastatel 1920–1940 vähemalt viie märksõnaga.',keys:['rahvuslik identiteet','Kultuurkapital','kultuurautonoomia','Tartu Ülikool','haridus','laulupeod','kultuurisidemed'],hint:'Kasuta konkreetseid näiteid ja selgita nende tähtsust.'}
-];
-const timeline=[
- ['1917','Veebruarirevolutsioon Venemaal; Oktoobrirevolutsioon toob võimule bolševikud.'],
- ['24.02.1918','Eesti Vabariigi väljakuulutamine.'],
- ['11.11.1918','Saksamaa kapituleerub; Eesti Ajutine Valitsus saab taas avalikult tegutseda.'],
- ['28.11.1918','Vabadussõja algus: Punaarmee ründab Narvat.'],
- ['29.11.1918','Narvas kuulutatakse välja Eestimaa Töörahva Kommuun.'],
- ['10.10.1919','Asutav Kogu võtab vastu maaseaduse.'],
- ['01.12.1919','Tartu Ülikool alustab tööd Eesti Vabariigi ülikoolina.'],
- ['03.01.1920','Vabadussõja vaherahu jõustub; sõjategevus lõpeb.'],
- ['02.02.1920','Sõlmitakse Tartu rahu.'],
- ['15.06.1920','Võetakse vastu Eesti esimene põhiseadus.'],
- ['01.12.1924','Kommunistide riigipöördekatse Tallinnas.'],
- ['1925','Kultuurkapitali ja vähemusrahvuste kultuurautonoomia seadused.'],
- ['1928','Eesti kroon võetakse kasutusele.'],
- ['12.03.1934','Pätsi-Laidoneri riigipööre; vaikiva ajastu algus.'],
- ['28.07.1937','Rahvuskogu võtab vastu uue põhiseaduse.'],
- ['01.01.1938','1937. aasta põhiseadus jõustub.'],
- ['24.04.1938','Konstantin Päts valitakse Eesti esimeseks presidendiks.']
-];
-
-let state=loadState();let view='learn',filter='all',searchTerm='',cardFilter='Kõik',deck=[],cardIndex=0,cardFlipped=false,quiz=null,dateQuiz=null,essayIndex=0;
-function loadState(){try{const x=JSON.parse(localStorage.getItem('eesti-kt-v3')||'{}');return{done:Array.isArray(x.done)?x.done:[],known:Array.isArray(x.known)?x.known:[],best:x.best&&typeof x.best==='object'?x.best:{},theme:x.theme||'auto'};}catch(e){return{done:[],known:[],best:{},theme:'auto'}}}
-function save(){try{localStorage.setItem('eesti-kt-v3',JSON.stringify(state))}catch(e){}}
-function shuffled(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function setView(v){view=v;$$('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));render()}
-function clearActivity(){quiz=null;dateQuiz=null;deck=[];cardIndex=0;cardFlipped=false;essayIndex=0}
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1900)}
-function totalDone(){return state.done.length}
-function progressCard(){const n=totalDone(),p=Math.round(100*n/allQuestions.length);return `<section class="hero-panel"><div class="hero-top"><div><div class="eyebrow">Sinu kordamine</div><h2>Eesmärk: kindel viis.</h2><p>${n} / ${allQuestions.length} kordamisküsimust märgitud selgeks.</p></div><span class="badge" style="background:rgba(255,255,255,.12);color:#f2c96c">${p}%</span></div><div class="progress-grid"><span>Õpitud küsimused</span><strong>${n}/${allQuestions.length}</strong><div class="progress-track"><i style="width:${p}%"></i></div></div></section>`}
-function renderLearn(){
- let html=`${progressCard()}<h2 class="page-title">Kordamisküsimused</h2><p class="lead">Kõik teemad sinu kordamislehe järgi. Ava küsimus, proovi ise vastata ja seejärel vaata selgitust.</p>
- <div class="search">${icon('search')}<input id="searchInput" type="search" placeholder="Otsi küsimust või märksõna…" value="${esc(searchTerm)}" aria-label="Otsi kordamisküsimusi"></div>
- <div class="chips" id="filters"><button class="chip ${filter==='all'?'active':''}" data-filter="all">Kõik</button><button class="chip ${filter==='todo'?'active':''}" data-filter="todo">Veel õppida</button><button class="chip ${filter==='done'?'active':''}" data-filter="done">Selged</button>${sections.map((s,i)=>`<button class="chip ${filter===String(i)?'active':''}" data-filter="${i}">${esc(s.name)}</button>`).join('')}</div><div id="questionList">${renderQuestionList()}</div>
- <section class="panel" style="margin-top:20px"><h2>Allikad ja lisakontroll</h2><p class="muted">Vastused on koostatud sinu kordamislehe teemade järgi ning kontrollitud allolevate ajaloo- ja riigiasutuste materjalidega. Õpiku lk 62–84 sõnastus võib mõnes detailis erineda.</p><button class="btn ghost full" data-action="open-sources">Vaata kasutatud allikaid ${icon('arrow')}</button></section>
- <p class="footer-note">Edusammud salvestuvad selles seadmes automaatselt. Ära õpi ainult pähe – harjuta selgitamist oma sõnadega.</p>`;
- $('#main').innerHTML=html;
-}
-function renderQuestionList(){
- const norm=s=>s.toLocaleLowerCase('et');const q=norm(searchTerm.trim());let html='';
- sections.forEach((s,si)=>{if(filter!=='all'&&filter!=='todo'&&filter!=='done'&&filter!==String(si))return;let rows=s.items.filter(x=>{const d=state.done.includes(x.id);return (filter!=='todo'||!d)&&(filter!=='done'||d)&&(!q||norm(x.q+' '+stripHtml(x.a)).includes(q))});if(!rows.length)return;
- const doneCount=s.items.filter(x=>state.done.includes(x.id)).length;
- html+=`<h3 class="section-heading"><span class="section-num">${String(si+1).padStart(2,'0')}</span>${esc(s.name)}<span class="count">${doneCount}/${s.items.length}</span></h3>`;
- rows.forEach(x=>{const d=state.done.includes(x.id);html+=`<details class="qa ${d?'done':''}" id="q-${x.id}"><summary><span class="qmark">${icon('check')}</span><span>${x.id}. ${esc(x.q)}</span><span class="chev">${icon('chev')}</span></summary><div class="answer">${x.a}<button class="mark-btn" data-action="mark-question" data-id="${x.id}">${d?'✓ Oskan seda':'Märgi: oskan'}</button></div></details>`});
- });
- return html||'<div class="empty">Selle otsinguga küsimusi ei leitud.</div>';
-}
-function renderCards(){
- if(!deck.length){
-  const cats=['Kõik','Kuupäev','Mõiste','Isik'];const total=cards.filter(c=>cardFilter==='Kõik'||c.type===cardFilter).length;
-  $('#main').innerHTML=`<h2 class="page-title">Mälukaardid</h2><p class="lead">Harjuta kuupäevi, mõisteid ja inimesi. Ütle vastus peast enne, kui kaardi ümber pöörad.</p><div class="chips wrap-chips" id="cardFilters">${cats.map(c=>`<button class="chip ${c===cardFilter?'active':''}" data-card-filter="${c}">${c}</button>`).join('')}</div><section class="panel"><h2>${cardFilter==='Kõik'?'Kõik mälukaardid':esc(cardFilter)+' kaardid'}</h2><p class="muted">Valikus on ${total} kaarti. Need, mida veel ei oska, tulevad uuesti ette.</p><button class="btn primary full" data-action="start-cards" data-filter="${esc(cardFilter)}">Alusta ${cardFilter==='Kõik'?'kõigi kaartidega':esc(cardFilter.toLocaleLowerCase('et')+' kaartidega')} ${icon('arrow')}</button><button class="btn ghost full" style="margin-top:9px" data-action="start-cards" data-filter="Kõik">Alusta kõigi kaartidega</button></section><p class="footer-note">Märgi kaart „Oskan“ ainult siis, kui suutsid vastuse enne ümberpööramist ise meenutada.</p>`;
-  return;
- }
- const c=deck[cardIndex],k=state.known.includes(cards.indexOf(c));
- $('#main').innerHTML=`<div class="quiz-top"><button class="close-btn" data-action="stop-cards" aria-label="Lõpeta">${icon('x')}</button><div class="quiz-progress"><i style="width:${Math.round(cardIndex/deck.length*100)}%"></i></div><strong class="quiz-points">${cardIndex+1}/${deck.length}</strong></div><div class="card-meta"><span class="badge">${esc(c.type)}</span><span>${k?'✓ Juba märgitud selgeks':'Vasta enne peast'}</span></div><div class="card-wrap ${cardFlipped?'flipped':''}" data-action="flip-card" role="button" tabindex="0" aria-label="Pööra mälukaart ümber"><div class="flashcard"><div class="face front"><span class="tag">${esc(c.type)}</span><div class="front-q">${esc(c.q)}</div><span class="tap-hint">Puuduta kaarti, et vastust näha</span></div><div class="face back"><span class="tag">Vastus</span><div class="back-text">${esc(c.a)}</div></div></div></div><div class="btn-row"><button class="btn outline" data-action="card-again">Korda uuesti</button><button class="btn good" data-action="card-known">${icon('check')} Oskan</button></div><p class="footer-note">Kui sa vastust ei mäletanud, vali „Korda uuesti“ – kaart tuleb hiljem uuesti.</p>`;
-}
-function startCards(cat){deck=shuffled(cards.filter(c=>cat==='Kõik'||c.type===cat));cardIndex=0;cardFlipped=false;if(!deck.length){toast('Selles valikus pole kaarte');return}renderCards()}
-function nextCard(known){const c=deck[cardIndex],idx=cards.indexOf(c);if(known&&!state.known.includes(idx))state.known.push(idx);if(!known){deck.push(c)}save();cardIndex++;cardFlipped=false;if(cardIndex>=deck.length){deck=[];$('#main').innerHTML=`<section class="result"><div class="eyebrow">Mälukaardid</div><div class="score">Tubli!</div><p class="result-copy">Kaardiring on läbi. Need, mida ei osanud, võid uuesti valida.</p></section><button class="btn primary full" data-action="start-cards" data-filter="Kõik">Alusta uut ringi</button><button class="btn ghost full" style="margin-top:9px" data-view-link="learn">Tagasi kordamisküsimuste juurde</button>`;return}renderCards()}
-function renderPractice(){
- $('#main').innerHTML=`<h2 class="page-title">Harjuta</h2><p class="lead">Vali harjutus selle järgi, mida tahad kontrolltöös kindlamalt osata.</p>
- <button class="mode-tile featured" data-action="start-quiz" data-mode="smart"><span class="tile-icon">${icon('brain')}</span><span class="tile-copy"><strong>Nutikas harjutus</strong><small>12 segaküsimust kõigist teemadest – nagu väike kontrolltöö.</small></span><span class="tile-arrow">›</span></button>
- <h3 class="section-heading"><span class="section-num">01</span>Teadmiste kontroll</h3>
- <button class="mode-tile" data-action="start-quiz" data-mode="quick"><span class="tile-icon">${icon('list')}</span><span class="tile-copy"><strong>Valikvastused</strong><small>10 juhuslikku küsimust, selgitus iga vastuse järel.</small></span><span class="tile-arrow">›</span></button>
- <button class="mode-tile" data-action="start-dates"><span class="tile-icon">${icon('calendar')}</span><span class="tile-copy"><strong>Kirjuta aastaarvud</strong><small>Pane olulised aastad ise kirja – mitte ainult ära tunne neid ära.</small></span><span class="tile-arrow">›</span></button>
- <h3 class="section-heading"><span class="section-num">02</span>Vasta oma sõnadega</h3>
- <button class="mode-tile" data-action="start-essay"><span class="tile-icon">${icon('pen')}</span><span class="tile-copy"><strong>Pikad vastused</strong><small>Kirjuta vastus ja kontrolli, kas olulised mõtted said kaetud.</small></span><span class="tile-arrow">›</span></button>
- <button class="mode-tile" data-action="start-quiz" data-mode="people"><span class="tile-icon">${icon('user')}</span><span class="tile-copy"><strong>Olulised inimesed</strong><small>Kontrolli, kas mäletad kuut ajaloolist isikut ja nende rolli.</small></span><span class="tile-arrow">›</span></button>
- <section class="panel" style="margin-top:18px"><h2>Õppimise nipp</h2><p>Proovi kõigepealt vastata ilma materjali vaatamata. Seejärel kontrolli vastust ja ütle endale, <b>miks</b> see nii oli. Suuremate küsimuste puhul kasuta kuupäeva, mõistet ja tagajärge – nii muutub vastus sisukamaks.</p></section>`;
-}
-function startQuiz(mode){let items=mode==='people'?mc.filter(x=>x.t===6):shuffled(mc).slice(0,mode==='quick'?10:12);if(mode==='mock'){const core=Array.from({length:7},(_,t)=>shuffled(mc.filter(x=>x.t===t)).slice(0,2)).flat();const used=new Set(core);items=shuffled([...core,...shuffled(mc.filter(x=>!used.has(x))).slice(0,16-core.length)]);}quiz={mode,items,index:0,score:0,wrong:[],answered:false};renderQuiz()}
-function renderQuiz(){if(!quiz)return;const q=quiz.items[quiz.index];const progress=Math.round(quiz.index/quiz.items.length*100);$('#main').innerHTML=`<div class="quiz-top"><button class="close-btn" data-action="quit-quiz" aria-label="Lõpeta harjutus">${icon('x')}</button><div class="quiz-progress"><i style="width:${progress}%"></i></div><strong class="quiz-points">${quiz.score} p</strong></div><div class="quiz-kicker"><span>${quiz.mode==='mock'?'Proovi-KT':quiz.mode==='people'?'Olulised inimesed':'Harjutus'}</span><span>${quiz.index+1} / ${quiz.items.length}</span></div><h2 class="quiz-question">${esc(q.q)}</h2><div id="options">${q.o.map((o,i)=>`<button class="option" data-action="choose-option" data-index="${i}"><span class="letter">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="quizFeedback"></div>`;}
-function answerQuiz(index){if(!quiz||quiz.answered)return;const q=quiz.items[quiz.index];quiz.answered=true;const good=index===q.c;if(good)quiz.score++;else quiz.wrong.push(q);$$('.option').forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');else if(i===index)b.classList.add('incorrect')});$('#quizFeedback').innerHTML=`<div class="feedback ${good?'':'wrong'}"><span class="feedback-icon">${icon(good?'check':'x')}</span><p><strong>${good?'Õige vastus!':'Peaaegu – vaata õiget vastust.'}</strong>${esc(q.e)}</p></div><button class="btn primary full" style="margin-top:10px" data-action="next-quiz">${quiz.index+1<quiz.items.length?'Järgmine küsimus':'Vaata tulemust'} ${icon('arrow')}</button>`;}
-function nextQuiz(){quiz.index++;quiz.answered=false;if(quiz.index>=quiz.items.length){finishQuiz();return}renderQuiz()}
-function finishQuiz(){const pct=Math.round(quiz.score/quiz.items.length*100),key=quiz.mode==='mock'?'mock':quiz.mode==='people'?'people':'practice';if(state.best[key]==null||pct>state.best[key])state.best[key]=pct;save();let msg=pct===100?'Täiuslik tulemus – kõik vastused olid õiged!':pct>=85?'Väga tugev tulemus. Vaata veel vead üle.':pct>=70?'Hea töö. Mõne teema saad veel kindlamaks õppida.':pct>=50?'Põhi on olemas, aga mõned teemad vajavad kordamist.':'Kasuta vigade loendit ja proovi uuesti – iga ringiga läheb kindlamaks.';$('#main').innerHTML=`<section class="result"><div class="eyebrow">${quiz.mode==='mock'?'Proovi-KT tulemus':'Harjutuse tulemus'}</div><div class="score">${quiz.score}/${quiz.items.length}</div><div class="percentage">${pct}% õigesti · parim tulemus ${state.best[key]}%</div><div class="grade">${pct>=90?'Väga hea':pct>=75?'Hea':pct>=50?'Rahuldav':'Korda ja proovi uuesti'}</div><p class="result-copy">${msg}</p><div class="mini-progress"><i style="width:${pct}%"></i></div></section>${quiz.wrong.length?`<section class="panel"><h2>Teemad, mis vajavad kordamist (${quiz.wrong.length})</h2>${quiz.wrong.map(q=>`<div class="divider"></div><p><b>${esc(q.q)}</b></p><p class="muted small">Õige vastus: ${esc(q.o[q.c])}</p>`).join('')}</section>`:'<section class="panel"><h2>Väga hea!</h2><p>Seekord ei jäänud ühtegi küsimust valesti. Proovi nüüd pikemaid vastuseid.</p></section>'}<div class="btn-row"><button class="btn primary" data-action="retry-quiz">Proovi uuesti</button><button class="btn ghost" data-view-link="practice">Harjutuste juurde</button></div>`;const old=quiz;$('#main').dataset.lastMode=old.mode;quiz=null;}
-function startDateQuiz(){dateQuiz={items:shuffled(dates).slice(0,8),index:0,score:0,answered:false};renderDateQuiz()}
-function renderDateQuiz(){const d=dateQuiz.items[dateQuiz.index];$('#main').innerHTML=`<div class="quiz-top"><button class="close-btn" data-action="quit-date" aria-label="Lõpeta">${icon('x')}</button><div class="quiz-progress"><i style="width:${dateQuiz.index/dateQuiz.items.length*100}%"></i></div><strong class="quiz-points">${dateQuiz.score} p</strong></div><div class="quiz-kicker"><span>Aastaarvud</span><span>${dateQuiz.index+1}/${dateQuiz.items.length}</span></div><h2 class="quiz-question">${esc(d.q)}</h2><input class="year-input" id="yearAnswer" inputmode="numeric" autocomplete="off" placeholder="Kirjuta aastaarv" aria-label="Aastaarv"><button class="btn primary full" style="margin-top:11px" data-action="check-year">Kontrolli vastust</button><div id="dateFeedback"></div>`;$('#yearAnswer').focus({preventScroll:true})}
-function checkYear(){if(dateQuiz.answered)return;const d=dateQuiz.items[dateQuiz.index],v=$('#yearAnswer').value.trim();if(!v){toast('Kirjuta kõigepealt aastaarv');return}dateQuiz.answered=true;const good=v===d.answer;if(good)dateQuiz.score++;$('#dateFeedback').innerHTML=`<div class="feedback ${good?'':'wrong'}"><span class="feedback-icon">${icon(good?'check':'x')}</span><p><strong>${good?'Õige!':'Õige aastaarv on '+d.answer+'.'}</strong>${esc(d.detail)}</p></div><button class="btn primary full" style="margin-top:10px" data-action="next-date">${dateQuiz.index+1<dateQuiz.items.length?'Järgmine':'Vaata tulemust'} ${icon('arrow')}</button>`;$('#yearAnswer').disabled=true}
-function nextDate(){dateQuiz.index++;dateQuiz.answered=false;if(dateQuiz.index>=dateQuiz.items.length){const pct=Math.round(dateQuiz.score/dateQuiz.items.length*100);if(state.best.dates==null||pct>state.best.dates)state.best.dates=pct;save();$('#main').innerHTML=`<section class="result"><div class="eyebrow">Aastaarvude harjutus</div><div class="score">${dateQuiz.score}/${dateQuiz.items.length}</div><div class="percentage">${pct}% õigesti · parim ${state.best.dates}%</div><p class="result-copy">${pct>=90?'Aastaarvud on hästi meeles!':'Korda ajajoont ja proovi uuesti.'}</p></section><button class="btn primary full" data-action="start-dates">Harjuta uuesti</button><button class="btn ghost full" style="margin-top:9px" data-view-link="timeline">Vaata ajajoont</button>`;dateQuiz=null;return}renderDateQuiz()}
-function startEssay(){essayIndex=0;renderEssay()}
-function renderEssay(){const p=longPrompts[essayIndex];$('#main').innerHTML=`<div class="quiz-top"><button class="close-btn" data-action="quit-essay" aria-label="Lõpeta">${icon('x')}</button><div class="quiz-progress"><i style="width:${essayIndex/longPrompts.length*100}%"></i></div><strong class="quiz-points">${essayIndex+1}/${longPrompts.length}</strong></div><h2 class="page-title">Pikad vastused</h2><p class="lead">Proovi vastata oma sõnadega, nagu kirjutaksid kontrolltöös.</p><section class="prompt-box"><span class="badge">Harjutus ${essayIndex+1} / ${longPrompts.length}</span><h3 style="font-size:20px;line-height:1.3;margin:10px 0">${esc(p.q)}</h3><p class="muted small">${esc(p.hint)}</p><textarea id="essayText" placeholder="Kirjuta vastus siia…" aria-label="Sinu vastus"></textarea><button class="btn primary full" data-action="show-essay-check">Kontrolli märksõnu</button><div id="essayCheck"></div></section>`;}
-function showEssayCheck(){const p=longPrompts[essayIndex],v=($('#essayText').value||'').toLocaleLowerCase('et');if(!v.trim()){toast('Kirjuta enne vähemalt mõned laused');return}const seen=p.keys.filter(k=>v.includes(k.toLocaleLowerCase('et')));const missed=p.keys.filter(k=>!seen.includes(k));$('#essayCheck').innerHTML=`<div class="checklist"><strong>Võtmemõtted vastuses</strong><p class="small muted">Leidsin sinu tekstist ${seen.length} / ${p.keys.length} olulist märksõna. See pole automaatne hindamine – sama mõtet võib väljendada ka teiste sõnadega.</p><ul>${p.keys.map(k=>`<li>${seen.includes(k)?'✓':'○'} ${esc(k)}</li>`).join('')}</ul></div><div class="btn-row"><button class="btn ghost" data-action="essay-again">Täienda vastust</button><button class="btn primary" data-action="next-essay">${essayIndex+1<longPrompts.length?'Järgmine küsimus':'Lõpeta'}</button></div>`;}
-function renderTimeline(){ $('#main').innerHTML=`<h2 class="page-title">Ajajoon</h2><p class="lead">Need sündmused seovad kordamisküsimused üheks looks. Vaata, kuidas iseseisvumine viis sõjast riigi ülesehitamiseni ja hiljem autoritaarse ajastuni.</p><div class="timeline">${timeline.map(([d,t])=>`<div class="timeline-item"><time>${esc(d)}</time><span>${esc(t)}</span></div>`).join('')}</div><h3 class="section-heading"><span class="section-num">★</span>Kuus isikut, keda kindlasti teada</h3><section class="panel">${[
- ['A. H. Tammsaare','Kirjanik · „Tõde ja õigus“','AT'],['Jaan Tõnisson','Riigimees ja ajakirjanik · Postimees','JT'],['Konstantin Päts','Riigivanem ja esimene president','KP'],['Paul Keres','Rahvusvaheliselt tuntud maletaja','PK'],['Kristjan Palusalu','Kahekordne olümpiavõitja maadluses','KPa'],['Jaan Poska','Tartu rahuläbirääkimiste juht','JP']].map(([n,t,i])=>`<div class="person"><div class="avatar">${i}</div><div><h3>${n}</h3><p>${t}</p></div></div>`).join('')}</section><button class="btn primary full" data-action="start-quiz" data-mode="people">Kontrolli isikuid ${icon('arrow')}</button>`;}
-function renderMock(){ $('#main').innerHTML=`<h2 class="page-title">Proovi-KT</h2><p class="lead">Tee väike proovikontrolltöö ilma vastuseid ette vaatamata. See koosneb 16 valikvastusega küsimusest kõigi põhiteemade kohta.</p><section class="panel dark"><span class="eyebrow">Proovikontrolltöö</span><h2 style="font-size:23px;margin-top:7px">Kas oled valmis?</h2><p>16 küsimust · üks õige vastus · selgitus pärast igat vastust.</p><div class="divider" style="background:rgba(255,255,255,.15)"></div><div class="progress-grid"><span>Parim tulemus</span><strong>${state.best.mock==null?'–':state.best.mock+'%'}</strong><span>Teemad</span><strong>Kõik 7 teemat</strong></div><button class="btn gold full" style="margin-top:16px" data-action="start-quiz" data-mode="mock">Alusta proovi-KT ${icon('arrow')}</button></section><section class="panel"><h2>Enne alustamist</h2><p>Proovi vastata mälu järgi. Vale vastus ei vähenda punktisummat lisaks – iga õige vastus annab ühe punkti. Lõpus näed, millised teemad vajavad kordamist.</p></section><button class="btn ghost full" data-view-link="learn">Vaata enne kordamisküsimusi</button>`;}
-function renderSources(){ $('#main').innerHTML=`<h2 class="page-title">Allikad</h2><p class="lead">Sinu üleslaetud kordamisleht viitab õpikule lk 62–84. Kuna õpiku lehti endid siin kaasas ei olnud, kontrollisin vastuste fakte ka usaldusväärsetest avalikest ajaloo- ja riigiasutuste allikatest.</p><div class="source-list">
-<a href="https://www.entsyklopeedia.ee/artikkel/vabaduss%C3%B5da1" target="_blank" rel="noopener">Eesti Entsüklopeedia – Vabadussõda<span>Sõja algus, käik ja lõpp.</span></a>
-<a href="https://www.riigikogu.ee/tutvustus-ja-ajalugu/riigikogu-ajalugu/asutav-kogu/" target="_blank" rel="noopener">Riigikogu – Asutav Kogu<span>Maaseadus ja 1920. aasta põhiseadus.</span></a>
-<a href="https://www.riigikogu.ee/pressiteated/pohiseadus-100/" target="_blank" rel="noopener">Riigikogu – Põhiseadus 100<span>1920. ja 1933. aasta põhiseaduse kord ning 1938. aasta muudatused.</span></a>
-<a href="https://vm.ee/tartu-rahu" target="_blank" rel="noopener">Välisministeerium – Tartu rahu<span>2. veebruari 1920 rahuleping ja selle tähendus.</span></a>
-<a href="https://www.siseministeerium.ee/turvalisuse-paeva-tahistamine" target="_blank" rel="noopener">Siseministeerium – 1. detsembri 1924 mässukatse<span>Mässukatse eesmärk ja taust.</span></a>
-<a href="https://www.riigikogu.ee/tutvustus-ja-ajalugu/riigikogu-ajalugu/rahvuskogu/" target="_blank" rel="noopener">Riigikogu – Rahvuskogu<span>12. märtsi 1934 sündmused ja uue põhiseaduse koostamine.</span></a>
-<a href="https://www.entsyklopeedia.ee/artikkel/eesti_majanduse_arengulugu_1940._aastani1" target="_blank" rel="noopener">Eesti Entsüklopeedia – Eesti majanduse arengulugu<span>Iseseisvusaja majandus ja 1930. aastate areng.</span></a>
-<a href="https://www.kulka.ee/about-us/history" target="_blank" rel="noopener">Eesti Kultuurkapital – ajalugu<span>Kultuurkapitali loomine ja seadus 1925. aastal.</span></a>
-<a href="https://ut.ee/en/content/history-university-tartu" target="_blank" rel="noopener">Tartu Ülikool – ajalugu<span>Ülikooli avamine Eesti Vabariigi ülikoolina 1919. aastal.</span></a>
-<a href="https://www.valitsus.ee/jaan-tonisson" target="_blank" rel="noopener">Eesti Vabariigi Valitsus – Jaan Tõnisson<span>Elulugu ja avalik tegevus.</span></a>
-<a href="https://www.valitsus.ee/konstantin-pats" target="_blank" rel="noopener">Eesti Vabariigi Valitsus – Konstantin Päts<span>1934. aasta riigipööre ja presidendiks valimine 1938.</span></a>
-<a href="https://sisu.ut.ee/ewod/t/tammsaare/" target="_blank" rel="noopener">Tartu Ülikool – A. H. Tammsaare<span>Kirjaniku elulugu ja „Tõde ja õigus“.</span></a>
-<a href="https://www.esbl.ee/biograafia/Paul_Keres" target="_blank" rel="noopener">Eesti spordi biograafiline leksikon – Paul Keres<span>Maletaja ja tema saavutused.</span></a>
-<a href="https://maadlusliit.ee/suurkuju/kristjan-palusalu/" target="_blank" rel="noopener">Eesti Maadlusliit – Kristjan Palusalu<span>1936. aasta olümpiavõidud.</span></a>
-<a href="https://www.eha.ee/fondiloend/frames/fond_prop.php?id=3017" target="_blank" rel="noopener">Rahvusarhiiv – Jaan Poska<span>Jaan Poska elulugu ja roll Tartu rahuläbirääkimistel.</span></a>
-</div><p class="footer-note">See õppematerjal on kordamiseks, mitte õpiku asendamiseks. Õpetaja täpne sõnastus ja õpiku käsitlus on kontrolltöös kõige olulisemad.</p>`;}
-function render(){if(view==='learn')renderLearn();else if(view==='cards')renderCards();else if(view==='practice')renderPractice();else if(view==='timeline')renderTimeline();else if(view==='mock')renderMock();}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function stripHtml(s){return s.replace(/<[^>]*>/g,' ').replace(/&[a-z]+;/gi,' ')}
-function handleClick(e){
- const filterChip=e.target.closest('#filters [data-filter]');if(filterChip){filter=filterChip.dataset.filter;renderLearn();return}
- const cardChip=e.target.closest('#cardFilters [data-card-filter]');if(cardChip){cardFilter=cardChip.dataset.cardFilter;renderCards();return}
- const nav=e.target.closest('[data-view]');if(nav){if(quiz||dateQuiz||deck.length||essayActive()){confirmQuit(()=>{clearActivity();setView(nav.dataset.view)});return}clearActivity();setView(nav.dataset.view);return}
- const link=e.target.closest('[data-view-link]');if(link){clearActivity();setView(link.dataset.viewLink);return}
- const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;
- if(a==='mark-question'){const id=+b.dataset.id;state.done=state.done.includes(id)?state.done.filter(x=>x!==id):[...state.done,id];save();const d=$('#q-'+id);const done=state.done.includes(id);d?.classList.toggle('done',done);b.textContent=done?'✓ Oskan seda':'Märgi: oskan';const top=$('.hero-panel');if(top){const n=state.done.length,p=Math.round(n/allQuestions.length*100);top.querySelector('.hero-top p').textContent=`${n} / ${allQuestions.length} kordamisküsimust märgitud selgeks.`;top.querySelector('.hero-top .badge').textContent=p+'%';top.querySelector('.progress-grid strong').textContent=n+'/'+allQuestions.length;top.querySelector('.progress-track i').style.width=p+'%'}return}
- if(a==='open-sources'){renderSources();return}
- if(a==='start-cards'){startCards(b.dataset.filter||'Kõik');return}
- if(a==='stop-cards'){deck=[];renderCards();return}
- if(a==='flip-card'){cardFlipped=!cardFlipped;renderCards();return}
- if(a==='card-known'){nextCard(true);return}
- if(a==='card-again'){nextCard(false);return}
- if(a==='start-quiz'){startQuiz(b.dataset.mode);return}
- if(a==='choose-option'){answerQuiz(+b.dataset.index);return}
- if(a==='next-quiz'){nextQuiz();return}
- if(a==='quit-quiz'){confirmQuit(()=>{quiz=null;setView('practice')});return}
- if(a==='retry-quiz'){startQuiz($('#main').dataset.lastMode||'smart');return}
- if(a==='start-dates'){startDateQuiz();return}
- if(a==='check-year'){checkYear();return}
- if(a==='next-date'){nextDate();return}
- if(a==='quit-date'){confirmQuit(()=>{dateQuiz=null;setView('practice')});return}
- if(a==='start-essay'){startEssay();return}
- if(a==='show-essay-check'){showEssayCheck();return}
- if(a==='essay-again'){const p=$('#essayText'),check=$('#essayCheck');check.innerHTML='';return}
- if(a==='next-essay'){essayIndex++;if(essayIndex>=longPrompts.length){essayIndex=0;setView('practice')}else renderEssay();return}
- if(a==='quit-essay'){confirmQuit(()=>{essayIndex=0;setView('practice')});return}
-}
-function confirmQuit(fn){if(confirm('Kas soovid harjutuse lõpetada? Selle vooru tulemus jääb salvestamata.'))fn()}
-function essayActive(){return view==='practice'&&$('#essayText')!==null}
-document.addEventListener('click',handleClick);
-document.addEventListener('input',e=>{if(e.target.id==='searchInput'){searchTerm=e.target.value;const list=$('#questionList');if(list)list.innerHTML=renderQuestionList()}});
-document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')){if(e.key==='Enter'&&e.target.id==='yearAnswer'){e.preventDefault();checkYear()}return}if(e.key===' '&&e.target.matches('[data-action="flip-card"]')){e.preventDefault();cardFlipped=!cardFlipped;renderCards()}});
-function toggleTheme(){let current=document.documentElement.dataset.theme||'light';const next=current==='dark'?'light':'dark';document.documentElement.dataset.theme=next;state.theme=next;save();$('#themeToggle').innerHTML=icon(next==='dark'?'sun':'moon');}
-const media=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');if(state.theme==='dark'||(state.theme==='auto'&&media?.matches))document.documentElement.dataset.theme='dark';else document.documentElement.dataset.theme='light';$('#themeToggle').innerHTML=icon(document.documentElement.dataset.theme==='dark'?'sun':'moon');$('#themeToggle').addEventListener('click',toggleTheme);
-$$('.bottom-nav button').forEach(b=>b.addEventListener('click',()=>{}));
-setView('learn');
-})();
+  function showSection(name){
+    ['questions','cards','quiz','dates'].forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==name));
+    ['questions','cards','quiz','dates'].forEach(s=>document.getElementById('tab-'+s).setAttribute('aria-selected',s===name?'true':'false'));
+  }
+  function toggleAnswer(btn){const p=btn.nextElementSibling;p.classList.toggle('hidden');btn.textContent=p.classList.contains('hidden')?'Näita vastust':'Peida vastus'}
+  function filterTopics(){const q=document.getElementById('search').value.toLocaleLowerCase('et');document.querySelectorAll('.topic[data-key]').forEach(t=>t.classList.toggle('hidden',!((t.dataset.key+' '+t.innerText).toLocaleLowerCase('et').includes(q))))}
+  function updateProgress(){const boxes=[...document.querySelectorAll('.done')],n=boxes.filter(x=>x.checked).length,p=Math.round(n/boxes.length*100);document.getElementById('progressText').textContent=n+' / '+boxes.length+' teemat läbi vaadatud';document.getElementById('progressPct').textContent=p+'%';document.getElementById('progressBar').style.width=p+'%'}
+  function toggleTheme(){const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';document.getElementById('themeBtn').textContent=dark?'Hele vaade':'Tume vaade'}
+  function flipCard(btn,answer){const el=btn.previousElementSibling;if(btn.dataset.open==='1'){el.textContent=btn.dataset.question;btn.textContent='Näita vastust';btn.dataset.open='0'}else{btn.dataset.question=el.textContent;el.textContent=answer;btn.textContent='Näita küsimust';btn.dataset.open='1'}}
+  const questions=[
+    {q:'Millal kuulutati välja Eesti Vabariik?',a:['24. veebruaril 1918','2. veebruaril 1920','23. augustil 1939'],c:0},
+    {q:'Millal sõlmiti Tartu rahu?',a:['1918','1920','1934'],c:1},
+    {q:'Milline riik tunnustas Tartu rahuga Eesti iseseisvust?',a:['Saksamaa','Rootsi','Nõukogude Venemaa'],c:2},
+    {q:'Millal toimus Eestis riigipööre?',a:['1934','1939','1940'],c:0},
+    {q:'Millisesse mõjusfääri jäi Eesti 1939. aasta pakti järgi?',a:['Saksamaa','Nõukogude Liidu','Suurbritannia'],c:1},
+    {q:'Millal okupeeris Nõukogude Liit Eesti?',a:['1918','1920','1940'],c:2}
+  ];let qi=0,score=0,answered=false;
+  function renderQuestion(){const q=questions[qi];answered=false;document.getElementById('quizScore').textContent='';document.getElementById('quizArea').innerHTML='<h3>'+(qi+1)+'. '+q.q+'</h3>'+q.a.map((a,i)=>'<button class="quiz-option" onclick="chooseAnswer('+i+')" id="opt'+i+'">'+a+'</button>').join('');document.getElementById('nextBtn').textContent=qi===questions.length-1?'Alusta uuesti':'Järgmine küsimus'}
+  function chooseAnswer(i){if(answered)return;answered=true;const q=questions[qi];document.querySelectorAll('.quiz-option').forEach((b,j)=>{if(j===q.c)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});if(i===q.c)score++;document.getElementById('quizScore').textContent=i===q.c?'Õige vastus!':'Õige vastus: '+q.a[q.c]}
+  function nextQuestion(){if(qi===questions.length-1){qi=0;score=0;renderQuestion();return}if(!answered){document.getElementById('quizScore').textContent='Vali enne vastus.';return}qi++;renderQuestion();if(qi===questions.length-1)document.getElementById('nextBtn').textContent='Vaata tulemust'}
+  renderQuestion();
 </script>
 </body>
 </html>
